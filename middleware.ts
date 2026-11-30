@@ -58,13 +58,10 @@ export function middleware(request: NextRequest) {
       // product page that actually has a checkout.
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.lemonsqueezy.com",
       "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
-      // cdn.fontshare.com, not just api.fontshare.com: the API host serves the
-      // @font-face rules, but every .woff2 they point at is on the CDN host.
-      // Without it the browser fetched the stylesheet, parsed it, requested the
-      // fonts and had them refused — so Clash Display, the display face every
-      // headline on this site is set in, silently fell back to the generic
-      // sans-serif everywhere. It fails without a console error anyone notices
-      // and without anything looking broken, only slightly wrong.
+      // Fontshare sirve la hoja desde api. y los archivos desde cdn. Faltaba
+      // el segundo, de modo que la hoja se cargaba, pedía los .woff2 y la
+      // política los bloqueaba: Clash Display y General Sans daban error en
+      // producción y todos los titulares del sitio caían al tipo del sistema.
       "font-src 'self' https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://cdn.sanity.io https://i.ytimg.com https://assets.lemonsqueezy.com",
       "media-src 'self' https://cdn.sanity.io blob:",
@@ -84,5 +81,7 @@ export const config = {
   // to /_vercel/insights/view and /_vercel/speed-insights/vitals. Those carry no
   // file extension, so the trailing `.*\..*` rule does not catch them, and
   // next-intl would try to localise the path and redirect the beacon away.
-  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|.*\\..*).*)'],
+  // `links` is the static link-in-bio page in public/links (see the rewrite in
+  // next.config.ts); it must not be localised either.
+  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|links$|.*\\..*).*)'],
 }
