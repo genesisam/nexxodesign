@@ -94,14 +94,14 @@ export default async function SobreMiPage({ params }: Props) {
       </section>
 
       <section className="gutter-x pt-20 md:pt-28 pb-20 md:pb-28">
-        <h2 className={`${eyebrow} text-paper/65 mb-4`}>{t('herramientas.label')}</h2>
-        <p
+        <p className={`${eyebrow} text-paper/65 mb-4`}>{t('herramientas.label')}</p>
+        <h2
           className="font-display font-semibold text-paper leading-[0.92] tracking-[-0.04em] mb-12 md:mb-16"
           style={{ fontSize: 'clamp(2rem, 4vw, 4rem)' }}
           data-words
         >
           {t('herramientas.headline')}
-        </p>
+        </h2>
         <div className="grid gap-10 md:grid-cols-3 md:gap-[1.4vw]">
           {tools.map(group => (
             <div key={group.title} className="border-t border-paper/10 pt-5">
