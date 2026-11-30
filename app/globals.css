@@ -324,9 +324,11 @@ html.lenis body {
 /*
  * The word measures itself against its own box, not the viewport.
  *
- * The full name sits on one line and measures 10.1em at this tracking, so
- * 9.7cqw lands it just inside the gutters at every width, with a little room
- * for the overhang of the last glyph. Viewport units overflowed here before,
+ * The full name sits on one line and measures 10.43em in Clash Display at
+ * this tracking, so 9.3cqw lands it at 97% of the box at every width, with
+ * room for the overhang of the last glyph. Measure it after
+ * `document.fonts.ready`: against the fallback face it reads 10.1em, and the
+ * size taken from that number cut the final O off in production. Viewport units overflowed here before,
  * because the box is narrower than the viewport by the gutters.
  *
  * The clamp() is the fallback for browsers without container queries.
@@ -338,7 +340,7 @@ html.lenis body {
 
 @supports (font-size: 1cqw) {
   .footer-wordmark-box { container-type: inline-size; }
-  .footer-wordmark     { font-size: min(9.7cqw, 200px); }
+  .footer-wordmark     { font-size: min(9.3cqw, 200px); }
 }
 
 /* ─── Testimonios marquee (§5.6) ─── */
