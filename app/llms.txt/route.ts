@@ -126,7 +126,6 @@ ${casos || '- (sin casos publicados en este momento)'}
 - [Inicio](${SITE_URL}/) — propuesta, cifras, trabajo seleccionado y testimonios.
 - [Proyectos](${SITE_URL}/proyectos) — índice completo de casos.
 - [Sobre mí](${SITE_URL}/sobre-mi) — quién soy, cómo trabajo y el estudio 3D.
-- [Exploraciones](${SITE_URL}/exploraciones) — trabajo que no es un caso cerrado.
 - [Journal](${SITE_URL}/journal) — ${postSlugs.length} artículo(s) sobre diseño de producto, IA aplicada y SaaS.
 - [Tienda](${SITE_URL}/tienda) — componentes y plantillas para Framer.
 - [Galería 3D](${SITE_URL}/galeria) — las portadas de los casos en una escena navegable.

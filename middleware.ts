@@ -33,6 +33,14 @@ export function middleware(request: NextRequest) {
     return NR.redirect(url, 301)
   }
 
+  // Exploraciones se retiró: lo que reunía (galería, tienda, journal) ya tiene
+  // su propia entrada en el menú y en el pie.
+  if (pathname === '/exploraciones' || pathname.startsWith('/exploraciones/')) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/proyectos'
+    return NR.redirect(url, 301)
+  }
+
   const response = handleI18n(request)
 
   // Kept so the root layout still has a locale to put on <html lang>.
