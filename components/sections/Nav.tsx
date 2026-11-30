@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/lib/navigation'
 import { CONTACT_CALENDLY } from '@/lib/constants'
 import { Wordmark } from '@/components/ui/Wordmark'
+import { NexxoLogo } from '@/components/ui/NexxoLogo'
 import { useLenis } from '@/components/motion/SmoothScrollProvider'
 
 const NAV_KEYS = [
@@ -139,9 +140,10 @@ export function Nav() {
           <Link
             href="/"
             aria-label={t('ariaLogo')}
-            className="text-paper"
+            className="flex items-center gap-2.5 text-paper"
             onClick={() => setOpen(false)}
           >
+            <NexxoLogo markOnly className="h-6 md:h-7 w-auto shrink-0" />
             <Wordmark className="text-[17px] md:text-[19px]" />
           </Link>
 
