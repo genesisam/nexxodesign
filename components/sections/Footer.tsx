@@ -234,7 +234,7 @@ export function Footer() {
 
   const FOOTER_NAV = [
     { href: '/proyectos' as const,     label: t('navProyectos')     },
-    { href: '/exploraciones' as const, label: t('navExploraciones') },
+    { href: '/galeria' as const,       label: t('navGaleria')       },
     { href: '/sobre-mi' as const,      label: t('navSobreMi')       },
     { href: '/journal' as const,       label: t('navJournal')       },
     { href: '/tienda' as const,        label: t('navTienda')        },

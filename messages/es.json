@@ -1,7 +1,6 @@
 {
   "nav": {
     "proyectos": "Proyectos",
-    "exploraciones": "Exploraciones",
     "journal": "Journal",
     "tienda": "Tienda",
     "sobreMi": "Sobre mí",
@@ -30,7 +29,7 @@
     "estudioIntro": "Independent digital practice by Alexander Moreno.",
     "estudioLink": "NexxoDesign — My independent digital studio",
     "navProyectos": "Proyectos",
-    "navExploraciones": "Exploraciones",
+    "navGaleria": "Galería 3D",
     "navSobreMi": "Sobre mí",
     "navJournal": "Journal",
     "navTienda": "Tienda",
@@ -241,48 +240,6 @@
         }
       ]
     }
-  },
-  "exploraciones": {
-    "meta": {
-      "title": "Exploraciones",
-      "description": "Productos propios, experimentos con 3D e interacción, e inteligencia artificial aplicada. Lo que Alexander Moreno construye cuando nadie se lo encarga."
-    },
-    "tophead": {
-      "eyebrow": "Exploraciones",
-      "headline": "Lo que construyo cuando nadie me lo encarga.",
-      "subhead": "Productos propios, experimentos con 3D e interacción, y pruebas con inteligencia artificial. Es donde aprendo lo que después llevo a los proyectos."
-    },
-    "ver": "Explorar →",
-    "items": [
-      {
-        "tag": "3D · WebGL",
-        "title": "Galería 3D",
-        "href": "/galeria",
-        "image": "/galeria/og.jpg",
-        "desc": "Los proyectos, colgados en una sala construida con bloques. Una escena navegable modelada en Blender y montada con Three.js."
-      },
-      {
-        "tag": "Productos propios",
-        "title": "Tienda",
-        "href": "/tienda",
-        "image": "/images/store/featuretabs.webp",
-        "desc": "Componentes y plantillas para Framer que diseño, desarrollo y publico. Lo que funciona en mis proyectos, empaquetado para que otros lo usen."
-      },
-      {
-        "tag": "IA aplicada",
-        "title": "Journal",
-        "href": "/journal",
-        "image": "/images/journal/ia-generativa-workflow-producto.webp",
-        "desc": "Mis videos de YouTube se convierten en borradores de artículo con un modelo de lenguaje. Los reviso y los edito, y solo entonces se publican."
-      },
-      {
-        "tag": "Creative coding",
-        "title": "Este sitio",
-        "href": "/sobre-mi",
-        "image": "/3d/estudio-poster.webp",
-        "desc": "Física en el inicio, un estudio 3D explorable en Sobre mí y transiciones de página propias. Cada interacción es una prueba de lo que la web puede hacer."
-      }
-    ]
   },
   "contact": {
     "meta": {

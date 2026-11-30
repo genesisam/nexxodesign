@@ -9,7 +9,6 @@ import { useLenis } from '@/components/motion/SmoothScrollProvider'
 
 const NAV_KEYS = [
   { href: '/proyectos',     key: 'proyectos',     also: [] },
-  { href: '/exploraciones', key: 'exploraciones', also: ['/galeria'] },
   { href: '/journal',       key: 'journal',       also: [] },
   { href: '/tienda',        key: 'tienda',        also: [] },
   { href: '/sobre-mi',      key: 'sobreMi',       also: [] },

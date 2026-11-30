@@ -27,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized('',            'monthly', 1.0),
     ...localized('/proyectos',  'weekly',  0.9),
     ...localized('/sobre-mi',   'monthly', 0.8),
-    ...localized('/exploraciones', 'monthly', 0.6),
     ...localized('/contact',    'monthly', 0.8),
     ...localized('/journal',    'weekly',  0.7),
     // The 3D gallery declares its own title, description and canonical and is
