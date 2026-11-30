@@ -24,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 import { SITE_URL, NOINDEX, PERSON_ID, STUDIO_ID } from '@/lib/seo'
 import {
-  SITE_NAME, SITE_ROLE, STUDIO_NAME, STUDIO_URL,
+  SITE_NAME, SITE_ROLE, STUDIO_NAME,
   SOCIAL_INSTAGRAM, SOCIAL_BEHANCE, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE,
 } from '@/lib/constants'
 
@@ -92,7 +92,6 @@ const studioJsonLd = {
   '@type':     ['Organization', 'ProfessionalService'],
   '@id':       STUDIO_ID,
   name:        STUDIO_NAME,
-  url:         STUDIO_URL,
   founder:     { '@id': PERSON_ID },
   description: `Estudio digital independiente de ${SITE_NAME}: diseño de producto, sitios web, inteligencia artificial aplicada y automatización.`,
   address:     { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },

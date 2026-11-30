@@ -99,7 +99,7 @@ async function notify(subject: string, lines: string[]) {
       method:  'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL ?? 'Alexander Moreno <info@nexxodesign.com>',
+        from: process.env.RESEND_FROM_EMAIL ?? 'Alexander Moreno <noreply@alexdesain.com>',
         to, subject,
         text: lines.join('\n'),
       }),

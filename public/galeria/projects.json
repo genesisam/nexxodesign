@@ -14,10 +14,10 @@
         "CRO"
       ],
       "year": 2026,
-      "image_url": "https://nexxodesign.com/images/projects/nbl/home.webp",
+      "image_url": "/images/projects/nbl/home.webp",
       "image": "textures/nbl.webp",
       "aspect": 1.6,
-      "href": "https://nexxodesign.com/proyectos/nbl",
+      "href": "/proyectos/nbl",
       "brand_color": "#1F3A6A",
       "brand_color_source": "paleta NBL (navy)"
     },
@@ -34,10 +34,10 @@
         "Despliegue"
       ],
       "year": 2026,
-      "image_url": "https://nexxodesign.com/images/projects/cornish-arquitectos/home.webp",
+      "image_url": "/images/projects/cornish-arquitectos/home.webp",
       "image": "textures/cornish-arquitectos.webp",
       "aspect": 1.6,
-      "href": "https://nexxodesign.com/proyectos/cornish-arquitectos",
+      "href": "/proyectos/cornish-arquitectos",
       "brand_color": "#8A8580",
       "brand_color_source": "marca monocroma → gris hormigón"
     },
@@ -57,7 +57,7 @@
       "image_url": "https://cdn.sanity.io/images/h169b4gl/production/6c87a2966453250f71fdcbd5d5712d995c84bbf5-2100x1208.png?auto=format&q=75&w=1800",
       "image": "textures/solivus.webp",
       "aspect": 1.7391,
-      "href": "https://nexxodesign.com/proyectos/solivus",
+      "href": "/proyectos/solivus",
       "brand_color": "#FF8C00",
       "brand_color_source": "caso de estudio (#FF8C00)"
     },
@@ -78,7 +78,7 @@
       "image_url": "https://cdn.sanity.io/images/h169b4gl/production/74ca167f10e9a1e47e55fec1b5f743283187bc12-2800x1898.jpg?auto=format&q=75&w=1800",
       "image": "textures/merxo.webp",
       "aspect": 1.476,
-      "href": "https://nexxodesign.com/proyectos/merxo",
+      "href": "/proyectos/merxo",
       "brand_color": "#3FAE9E",
       "brand_color_source": "muestreado de la portada"
     },
@@ -99,7 +99,7 @@
       "image_url": "https://cdn.sanity.io/images/h169b4gl/production/ffedcae07d37b5adc03a5b1ce445ea8651c9befd-2100x1332.jpg?auto=format&q=75&w=1800",
       "image": "textures/nexo-go.webp",
       "aspect": 1.5764,
-      "href": "https://nexxodesign.com/proyectos/nexo-go",
+      "href": "/proyectos/nexo-go",
       "brand_color": "#00D97E",
       "brand_color_source": "caso de estudio (#00D97E)"
     },
@@ -120,7 +120,7 @@
       "brand_color": "#2D4A2B",
       "brand_color_source": "caso de estudio (#2D4A2B)",
       "image": "textures/greenery-420.webp",
-      "href": "https://nexxodesign.com/proyectos/greenery-420",
+      "href": "/proyectos/greenery-420",
       "frame": "PROJECT_FRAME_01"
     },
     {
@@ -140,7 +140,7 @@
       "brand_color": "#4F6B3A",
       "brand_color_source": "aproximado: verde oliva de la portada (marca en blanco y negro)",
       "image": "textures/maison-oliva.webp",
-      "href": "https://nexxodesign.com/proyectos/maison-oliva",
+      "href": "/proyectos/maison-oliva",
       "frame": "PROJECT_FRAME_02"
     },
     {
@@ -160,7 +160,7 @@
       "brand_color": "#0B2A8A",
       "brand_color_source": "muestreado de la portada",
       "image": "textures/mente.webp",
-      "href": "https://nexxodesign.com/proyectos/mente",
+      "href": "/proyectos/mente",
       "frame": "PROJECT_FRAME_03"
     }
   ]

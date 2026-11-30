@@ -14,7 +14,7 @@ import { Resend } from 'resend'
  */
 
 
-const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
+const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
 const TO   = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? CONTACT_EMAIL
 
 export type NotifyState = {

@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from '@/lib/constants'
 import { Resend } from 'resend'
 
 
-const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
+const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
 const TO   = process.env.RESEND_TO_EMAIL   ?? CONTACT_EMAIL
 
 export type NewsletterState = {

@@ -30,7 +30,7 @@ const STATE_ID = 'automation.lemonsqueezy'
 /** Enough history to cover a retry storm without the document growing forever. */
 const KEEP_IDS = 200
 
-const FROM   = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
+const FROM   = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
 const TO     = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? CONTACT_EMAIL
 
 type SeenState = { ids?: string[] }

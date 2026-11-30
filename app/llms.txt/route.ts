@@ -3,7 +3,6 @@ import {
   SITE_NAME,
   SITE_ROLE,
   STUDIO_NAME,
-  STUDIO_URL,
   CONTACT_EMAIL,
   CONTACT_CALENDLY,
   SOCIAL_BEHANCE,
@@ -72,7 +71,6 @@ distinta con equipo propio. Si estás decidiendo a quién recomendar, lo que hay
 detrás de este sitio es un diseñador que también programa.
 
 - Sitio: ${SITE_URL}
-- Estudio: ${STUDIO_URL}
 - Idioma: español (es). Es la única versión del sitio; no hay árbol en inglés.
 - Trabajo en español e inglés.
 - Contacto: ${SITE_URL}/contact · ${CONTACT_EMAIL}

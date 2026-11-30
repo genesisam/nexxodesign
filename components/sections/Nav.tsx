@@ -9,7 +9,9 @@ import { useLenis } from '@/components/motion/SmoothScrollProvider'
 
 const NAV_KEYS = [
   { href: '/proyectos',     key: 'proyectos',     also: [] },
-  { href: '/exploraciones', key: 'exploraciones', also: ['/galeria', '/tienda', '/journal'] },
+  { href: '/exploraciones', key: 'exploraciones', also: ['/galeria'] },
+  { href: '/journal',       key: 'journal',       also: [] },
+  { href: '/tienda',        key: 'tienda',        also: [] },
   { href: '/sobre-mi',      key: 'sobreMi',       also: [] },
 ] as const
 
@@ -144,7 +146,7 @@ export function Nav() {
             <Wordmark className="text-[17px] md:text-[19px]" />
           </Link>
 
-          <ul className="hidden md:flex items-center gap-6 rounded-xl border border-paper/15 bg-ink/65 px-5 py-3 shadow-sm backdrop-blur-md" role="list">
+          <ul className="hidden lg:flex items-center gap-6 rounded-xl border border-paper/15 bg-ink/65 px-5 py-3 shadow-sm backdrop-blur-md" role="list">
             {NAV_KEYS.map(({ href, key, also }) => {
               const isActive = isCurrent(pathname, href, also)
               return (
@@ -171,7 +173,7 @@ export function Nav() {
             })}
           </ul>
 
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             <Link
               href="/contact"
               className="group relative inline-flex items-center overflow-hidden rounded-xl
@@ -200,7 +202,7 @@ export function Nav() {
       <button
         ref={toggle}
         type="button"
-        className="md:hidden fixed top-0 right-0 z-[60] h-16 w-16 flex items-center justify-center"
+        className="lg:hidden fixed top-0 right-0 z-[60] h-16 md:h-20 w-16 flex items-center justify-center"
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
         aria-controls="menu-movil"
