@@ -42,9 +42,13 @@ export default async function Image() {
               lineHeight:    0.92,
               letterSpacing: '-0.04em',
               maxWidth:      900,
+              display:       'flex',
+              flexWrap:      'wrap',
+              columnGap:     '0.25em',
             }}
           >
-            Diseño, construyo y automatizo productos{' '}
+            <span>Diseño, construyo y automatizo</span>
+            <span>productos</span>
             <span style={{ color: '#7C64F7' }}>digitales.</span>
           </div>
           <div

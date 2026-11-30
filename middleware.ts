@@ -83,5 +83,7 @@ export const config = {
   // next-intl would try to localise the path and redirect the beacon away.
   // `links` is the static link-in-bio page in public/links (see the rewrite in
   // next.config.ts); it must not be localised either.
-  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|links$|.*\\..*).*)'],
+  // `opengraph-image` lives at the app root, outside [locale]: localised to
+  // /es/opengraph-image it 404s, and every shared link loses its preview card.
+  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|links$|opengraph-image|.*\\..*).*)'],
 }
