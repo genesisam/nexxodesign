@@ -4,16 +4,17 @@ import { useState, useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/lib/navigation'
 import { CONTACT_CALENDLY } from '@/lib/constants'
-import { NexxoLogo } from '@/components/ui/NexxoLogo'
+import { Wordmark } from '@/components/ui/Wordmark'
 import { useLenis } from '@/components/motion/SmoothScrollProvider'
 
 const NAV_KEYS = [
-  { href: '/proyectos', key: 'proyectos' },
-  { href: '/nosotros', key: 'estudio'   },
-  { href: '/journal',  key: 'journal'   },
-  { href: '/tienda',   key: 'tienda'    },
-  { href: '/contact',  key: 'contacto'  },
+  { href: '/proyectos',     key: 'proyectos',     also: [] },
+  { href: '/exploraciones', key: 'exploraciones', also: ['/galeria', '/tienda', '/journal'] },
+  { href: '/sobre-mi',      key: 'sobreMi',       also: [] },
 ] as const
+
+const isCurrent = (pathname: string, href: string, also: readonly string[]) =>
+  [href, ...also].some(p => pathname === p || pathname.startsWith(`${p}/`))
 
 export function Nav() {
   const [open, setOpen]         = useState(false)
@@ -140,13 +141,12 @@ export function Nav() {
             className="text-paper"
             onClick={() => setOpen(false)}
           >
-            <NexxoLogo className="h-6 md:h-7 w-auto" />
+            <Wordmark className="text-[17px] md:text-[19px]" />
           </Link>
 
           <ul className="hidden md:flex items-center gap-6 rounded-xl border border-paper/15 bg-ink/65 px-5 py-3 shadow-sm backdrop-blur-md" role="list">
-            {NAV_KEYS.map(({ href, key }) => {
-              const isActive =
-                pathname === href || pathname.startsWith(href)
+            {NAV_KEYS.map(({ href, key, also }) => {
+              const isActive = isCurrent(pathname, href, also)
               return (
                 <li key={href}>
                   <Link
@@ -188,7 +188,7 @@ export function Nav() {
                            transition-transform duration-300 ease-out group-hover:scale-y-100"
               />
               <span className="relative transition-colors duration-300 group-hover:text-paper">
-                {t('cotiza')}
+                {t('cta')}
               </span>
             </Link>
           </div>
@@ -241,9 +241,8 @@ export function Nav() {
         ].join(' ')}
       >
         <ul className="space-y-1" role="list">
-          {NAV_KEYS.map(({ href, key }) => {
-            const isActive =
-              pathname === href || pathname.startsWith(href)
+          {NAV_KEYS.map(({ href, key, also }) => {
+            const isActive = isCurrent(pathname, href, also)
             return (
               <li key={href}>
                 <Link
@@ -266,7 +265,7 @@ export function Nav() {
             className="flex items-center justify-center font-mono text-xs uppercase tracking-widest bg-accent text-paper w-full py-4"
             onClick={() => setOpen(false)}
           >
-            {t('cotizaProyecto')}
+            {t('ctaMovil')}
           </Link>
           <a
             href={CONTACT_CALENDLY}

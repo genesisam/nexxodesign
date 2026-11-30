@@ -324,22 +324,21 @@ html.lenis body {
 /*
  * The word measures itself against its own box, not the viewport.
  *
- * "NEXXO" is 3.33em wide at this tracking, so at 375px the old `27vw` came out
- * 19px wider than the space between the gutters — and the box clips, so the
- * last letter was simply gone. 29.6cqw is that 3.33em expressed as a share of
- * the container, which lands the word just inside the gutters at every width
- * while leaving the desktop size where it already was.
+ * The full name sits on one line and measures 10.1em at this tracking, so
+ * 9.7cqw lands it just inside the gutters at every width, with a little room
+ * for the overhang of the last glyph. Viewport units overflowed here before,
+ * because the box is narrower than the viewport by the gutters.
  *
  * The clamp() is the fallback for browsers without container queries.
  */
 .footer-wordmark {
-  font-size:      clamp(56px, 23vw, 480px);
+  font-size:      clamp(28px, 8vw, 200px);
   letter-spacing: -0.04em;
 }
 
 @supports (font-size: 1cqw) {
   .footer-wordmark-box { container-type: inline-size; }
-  .footer-wordmark     { font-size: min(29.6cqw, 480px); }
+  .footer-wordmark     { font-size: min(9.7cqw, 200px); }
 }
 
 /* ─── Testimonios marquee (§5.6) ─── */
@@ -469,7 +468,7 @@ body::after {
   .wl-pin {
     position: sticky; top: 0; height: 100svh;
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5vw;
-    align-items: center; padding-top: calc(var(--wl-nav) + 2vh); padding-bottom: 6vh;
+    align-items: start; padding-top: calc(var(--wl-nav) + 2vh); padding-bottom: 6vh;
   }
   .wl-stage { display: block; grid-column: 1 / 5; grid-row: 1; }
   .wl-frame {

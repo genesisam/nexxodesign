@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const meta = SEO_META[slug]
 
-  // Sin « | Nexxo »: la plantilla del layout raíz lo añade una sola vez.
+  // Sin el nombre del sitio: la plantilla del layout raíz lo añade una sola vez.
   const title       = meta?.title       ?? `${project.title} — Diseño de Producto`
   const description = meta?.description ?? project.excerpt
 

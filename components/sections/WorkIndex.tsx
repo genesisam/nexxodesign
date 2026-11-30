@@ -168,17 +168,14 @@ export function WorkIndex({ projects = [] }: { projects?: Project[] }) {
   return (
     <main className="bg-ink text-paper">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="wl-hero gutter-x pt-32 md:pt-40 pb-16 md:pb-24">
+      <section className="wl-hero gutter-x pt-32 md:pt-40 pb-8 md:pb-10">
         <h1 className="font-display font-medium leading-[0.92] tracking-[-0.055em] text-paper"
             style={{ fontSize: 'clamp(2.6rem, 7vw, 9.5rem)' }}>
           {t('hero.title')}
         </h1>
-        <div className="mt-6 grid grid-cols-12 md:mt-8">
-          <p className="col-span-12 max-w-[34ch] font-body text-[clamp(1rem,1.35vw,1.4rem)] leading-snug text-smoke
-                        md:col-span-5 md:col-start-6">
-            {t('hero.lead')}
-          </p>
-        </div>
+        <p className="mt-5 max-w-[52ch] font-body text-[clamp(1rem,1.35vw,1.4rem)] leading-snug text-smoke md:mt-6">
+          {t('hero.lead')}
+        </p>
       </section>
 
       {/* ── Index ────────────────────────────────────────────────────────── */}

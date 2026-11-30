@@ -4,7 +4,7 @@
  * Tres capas en cada una: una fotografía de escenario muy desenfocada y
  * oscurecida al fondo, la captura real del proyecto en una ventana, y una o
  * dos piezas de ladrillo construidas en Blender con la paleta y la rejilla de
- * studs del estudio 3D de /nosotros. Así la rejilla se lee como una colección
+ * studs del estudio 3D de /sobre-mi. Así la rejilla se lee como una colección
  * y no como ocho carpetas sueltas.
  *
  * Dos proporciones, porque el sitio usa dos encuadres: 16:9 donde la tarjeta

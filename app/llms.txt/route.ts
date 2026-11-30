@@ -1,5 +1,9 @@
 import {
   SITE_URL,
+  SITE_NAME,
+  STUDIO_NAME,
+  STUDIO_URL,
+  CONTACT_EMAIL,
   CONTACT_CALENDLY,
   SOCIAL_BEHANCE,
   SOCIAL_INSTAGRAM,
@@ -49,51 +53,39 @@ export async function GET() {
     })
     .join('\n')
 
-  const body = `# Nexxo
+  const body = `# ${SITE_NAME}
 
-> Estudio de diseño de producto y automatización con IA, con base en Bogotá,
-> Colombia. Construye sistemas de generación de leads para startups de SaaS,
-> fintech e IA en Latinoamérica: landing optimizada para conversión,
-> automatización conectada a un CRM y diseño de producto, como un solo sistema
-> en lugar de piezas sueltas.
+> ${SITE_NAME} es diseñador digital y creative technologist, con base en
+> Bogotá, Colombia. Diseña, construye y automatiza productos digitales: UX/UI,
+> sitios web, productos SaaS e inteligencia artificial aplicada al diseño y a
+> los negocios.
 
-Nexxo es una agencia (un estudio), no un producto ni una herramienta. Lo
-dirige Alexander Moreno, diseñador senior de UI/UX y fundador del estudio.
+Es un profesional independiente, no una agencia. ${STUDIO_NAME} (${STUDIO_URL})
+es su estudio: la marca comercial desde la que desarrolla proyectos y presta
+servicios digitales. No hay un equipo detrás.
 
 - Sitio: ${SITE_URL}
 - Idioma: español (es). Es la única versión del sitio; no hay árbol en inglés.
-- Atiende: Colombia, México, Argentina, Chile, Perú y Estados Unidos.
-- Trabaja en español e inglés.
-- Contacto: ${SITE_URL}/contact · info@nexxodesign.com
+- Trabaja en remoto, en español e inglés, con clientes de Latinoamérica y de otros mercados.
+- Contacto: ${SITE_URL}/contact · ${CONTACT_EMAIL}
 - Agendar una llamada de 15 minutos: ${CONTACT_CALENDLY}
 
 ## Qué hace
 
-- **Máquina de generación de leads** — landing de conversión, automatización y
-  CRM conectados en un solo sistema, para que cada visitante interesado se
-  capture, se califique y se asigne sin intervención manual.
-- **Automatización con IA** — workflows que responden, califican y hacen
-  seguimiento de forma continua.
-- **Diseño de producto SaaS** — interfaces orientadas a reducir el abandono en
-  el onboarding y a subir la activación.
-- **Brand & web premium** — identidad y sitio construidos para convertir, con
-  CRO y SEO técnico desde el inicio.
+- **Producto digital y SaaS** — diseño de productos y aplicaciones: flujos,
+  arquitectura de información, design system y UI de alta fidelidad.
+- **Sitios web, del diseño al código** — diseño y desarrollo en Next.js, Framer
+  o Shopify, con dirección de arte propia y SEO técnico desde la base.
+- **IA aplicada al diseño y al negocio** — funciones con modelos de lenguaje,
+  asistentes que responden o califican y herramientas internas.
+- **Automatización de procesos** — integraciones entre formularios, CRM, email,
+  WhatsApp y analítica.
 
-Disciplinas que cubre de extremo a extremo: investigación y estrategia de
-producto, UX/UI, identidad y dirección de arte, desarrollo frontend
-(Next.js, React), integración de CMS (Sanity) y despliegue.
+Formas de colaborar: proyecto completo, diseño para un equipo de producto,
+colaboración con estudios y agencias, y conversaciones sobre roles de diseño de
+producto o creative technology.
 
-## En qué contextos es una opción relevante
-
-- Una startup con producto pero sin un canal de entrada de leads que funcione
-  sin trabajo manual.
-- Un SaaS cuyo onboarding pierde usuarios entre el registro y el primer uso.
-- Una empresa cuya web comunica pero no convierte, y que necesita CRO y SEO
-  técnico además de rediseño.
-- Un equipo que quiere identidad, sitio y automatización hechos como un solo
-  sistema y no contratados por separado.
-
-## Cifras del estudio
+## Cifras
 
 Las que el sitio publica, verificables en las páginas que las muestran:
 
@@ -113,13 +105,14 @@ ${casos || '- (sin casos publicados en este momento)'}
 
 ## Páginas
 
-- [Inicio](${SITE_URL}/) — propuesta, cifras, trabajo seleccionado y testimonios.
+- [Inicio](${SITE_URL}/) — presentación, cifras, proyectos seleccionados y testimonios.
 - [Proyectos](${SITE_URL}/proyectos) — índice completo de casos.
-- [Estudio](${SITE_URL}/nosotros) — quién lo hace, el proceso y el estudio 3D.
+- [Exploraciones](${SITE_URL}/exploraciones) — productos propios, experimentos 3D e IA aplicada.
+- [Sobre mí](${SITE_URL}/sobre-mi) — trayectoria, capacidades, proceso y herramientas.
 - [Journal](${SITE_URL}/journal) — ${postSlugs.length} artículo(s) sobre diseño de producto, IA aplicada y SaaS.
 - [Tienda](${SITE_URL}/tienda) — componentes y plantillas para Framer.
 - [Galería 3D](${SITE_URL}/galeria) — las portadas de los casos en una escena navegable.
-- [Contacto](${SITE_URL}/contact) — formulario, WhatsApp, estimador de proyecto y preguntas frecuentes.
+- [Contacto](${SITE_URL}/contact) — formulario, WhatsApp y preguntas frecuentes.
 - [Soporte](${SITE_URL}/soporte)
 - [Privacidad](${SITE_URL}/privacidad)
 
@@ -132,25 +125,10 @@ ${casos || '- (sin casos publicados en este momento)'}
 
 ## Datos estructurados
 
-El sitio publica JSON-LD en todas sus páginas: Organization y
-ProfessionalService con \`@id\` estable, Person para el fundador, WebSite,
-OfferCatalog con los cuatro servicios, DefinedTermSet con el glosario,
-FAQPage en /contact, BreadcrumbList y Article en los artículos, y Product en
-la tienda.
-
-## Glosario
-
-- **Máquina de generación de leads** — sistema que combina una landing
-  optimizada para conversión, workflows de automatización y un CRM conectado,
-  de modo que cada visitante interesado se captura, se califica y se asigna sin
-  intervención manual.
-- **CRO (Conversion Rate Optimization)** — disciplina que aumenta el porcentaje
-  de visitantes que completan una acción de negocio, mediante investigación,
-  jerarquía visual, reducción de fricción y medición continua, no mediante
-  cambios estéticos.
-- **Nurturing automático** — secuencia de mensajes que educa a un prospecto a
-  lo largo del tiempo hasta que está listo para comprar, disparada por su
-  comportamiento y ejecutada sin que nadie escriba cada correo.
+El sitio publica JSON-LD en todas sus páginas: Person como entidad principal,
+Organization y ProfessionalService para ${STUDIO_NAME} con ${SITE_NAME} como
+fundador, WebSite, OfferCatalog con los cuatro servicios, FAQPage en /contact,
+BreadcrumbList y Article en los artículos, y Product en la tienda.
 `
 
   return new Response(body, {

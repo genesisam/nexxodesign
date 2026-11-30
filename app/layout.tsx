@@ -22,17 +22,26 @@ const ibmPlexMono = IBM_Plex_Mono({
   display:  'swap',
 })
 
-import { SITE_URL, NOINDEX } from '@/lib/seo'
-import { SOCIAL_INSTAGRAM, SOCIAL_BEHANCE, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE } from '@/lib/constants'
+import { SITE_URL, NOINDEX, PERSON_ID, STUDIO_ID } from '@/lib/seo'
+import {
+  SITE_NAME, SITE_ROLE, STUDIO_NAME, STUDIO_URL,
+  SOCIAL_INSTAGRAM, SOCIAL_BEHANCE, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE,
+} from '@/lib/constants'
+
+const DEFAULT_TITLE       = `${SITE_NAME} — ${SITE_ROLE}`
+const DEFAULT_DESCRIPTION =
+  'Diseñador digital y creative technologist en Bogotá. UX/UI, sitios web, productos SaaS e inteligencia artificial aplicada al diseño y los negocios.'
 
 export const metadata: Metadata = {
   title: {
-    default:  'Nexxo — Automatización con IA & Diseño que genera leads',
-    template: '%s | Nexxo',
+    default:  DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Construimos máquinas de generación de leads para startups: diseño premium + automatización con IA + CRO. Pipeline lleno en piloto automático. SaaS, fintech e IA en LatAm.',
-  metadataBase: new URL(SITE_URL),
+  description:     DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors:         [{ name: SITE_NAME, url: SITE_URL }],
+  creator:         SITE_NAME,
+  metadataBase:    new URL(SITE_URL),
   // Inherited by every page — none of them override `robots`.
   ...(NOINDEX && {
     robots: {
@@ -41,11 +50,12 @@ export const metadata: Metadata = {
     },
   }),
   openGraph: {
-    type:     'website',
-    siteName: 'Nexxo',
-    locale:   'es_CO',
-    alternateLocale: ['en_US'],
-    images:   [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Nexxo Design' }],
+    type:        'website',
+    siteName:    SITE_NAME,
+    locale:      'es_CO',
+    title:       DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images:      [{ url: '/opengraph-image', width: 1200, height: 630, alt: DEFAULT_TITLE }],
   },
   twitter: {
     card:    'summary_large_image',
@@ -54,45 +64,43 @@ export const metadata: Metadata = {
   },
 }
 
-// E-E-A-T leans hardest on a named, linkable human. Declared once here and
-// referenced by @id from the organisation so both nodes resolve to one entity.
-const founderJsonLd = {
-  '@context': 'https://schema.org',
-  '@type':    'Person',
-  '@id':      `${SITE_URL}/#founder`,
-  name:       'Alexander Moreno',
-  jobTitle:   'Senior UI/UX Designer · Fundador de Nexxo',
-  url:        `${SITE_URL}/nosotros`,
-  worksFor:   { '@id': `${SITE_URL}/#organization` },
+// The person is the site's main entity; the studio is the trade name he works
+// under, so it points back at him as founder instead of the other way round.
+const personJsonLd = {
+  '@context':  'https://schema.org',
+  '@type':     'Person',
+  '@id':       PERSON_ID,
+  name:        SITE_NAME,
+  givenName:   'Alexander',
+  familyName:  'Moreno',
+  jobTitle:    SITE_ROLE,
+  description: DEFAULT_DESCRIPTION,
+  url:         SITE_URL,
+  address:     { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
+  alumniOf:    { '@type': 'CollegeOrUniversity', name: 'Universidad Pontificia Bolivariana' },
+  worksFor:    { '@id': STUDIO_ID },
   knowsAbout: [
-    'Diseño de producto', 'UX/UI', 'Automatización con IA',
-    'CRO', 'Generación de leads', 'Next.js',
+    'Diseño digital', 'UX/UI', 'Diseño de producto', 'Diseño y desarrollo web',
+    'Productos SaaS', 'Inteligencia artificial aplicada', 'Automatización de procesos',
+    'Next.js', 'Creative coding',
   ],
-  // Read from lib/constants so a changed profile is edited in one place —
-  // the YouTube handle rename had to touch three copies of the same URL.
   sameAs: [SOCIAL_LINKEDIN, SOCIAL_BEHANCE, SOCIAL_INSTAGRAM, SOCIAL_YOUTUBE],
 }
 
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type':    ['Organization', 'ProfessionalService'],
-  '@id':      `${SITE_URL}/#organization`,
-  founder:    { '@id': `${SITE_URL}/#founder` },
-  name:       'Nexxo',
-  url:        SITE_URL,
-  logo:       `${SITE_URL}/opengraph-image`,
-  description: 'Estudio especializado en automatización con IA, generación de leads y diseño de producto premium para startups SaaS, fintech e IA en LatAm.',
-  knowsAbout: [
-    'Automatización con IA', 'Generación de leads', 'Diseño de producto SaaS',
-    'CRO', 'UI/UX', 'Next.js', 'Sanity CMS', 'Growth design',
-  ],
-  areaServed: ['CO', 'MX', 'AR', 'CL', 'PE', 'US'],
-  sameAs: [SOCIAL_INSTAGRAM, SOCIAL_LINKEDIN, SOCIAL_BEHANCE, SOCIAL_YOUTUBE],
+const studioJsonLd = {
+  '@context':  'https://schema.org',
+  '@type':     ['Organization', 'ProfessionalService'],
+  '@id':       STUDIO_ID,
+  name:        STUDIO_NAME,
+  url:         STUDIO_URL,
+  founder:     { '@id': PERSON_ID },
+  description: `Estudio digital independiente de ${SITE_NAME}: diseño de producto, sitios web, inteligencia artificial aplicada y automatización.`,
+  address:     { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
+  areaServed:  ['CO', 'LATAM', 'US', 'ES'],
   contactPoint: {
     '@type':           'ContactPoint',
     telephone:         '+573183795352',
-    contactType:       'sales',
-    areaServed:        ['CO', 'LATAM'],
+    contactType:       'customer service',
     availableLanguage: ['Spanish', 'English'],
   },
 }
@@ -100,53 +108,25 @@ const orgJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type':    'WebSite',
-  name:       'Nexxo',
+  '@id':      `${SITE_URL}/#website`,
+  name:       SITE_NAME,
   url:        SITE_URL,
-  potentialAction: {
-    '@type':       'SearchAction',
-    target:        `${SITE_URL}/proyectos?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-}
-
-// Answer engines quote definitions far more readily than marketing claims.
-// These are the three terms a prospect most often arrives without.
-const glossaryJsonLd = {
-  '@context': 'https://schema.org',
-  '@type':    'DefinedTermSet',
-  name:       'Glosario Nexxo',
-  hasDefinedTerm: [
-    {
-      '@type': 'DefinedTerm',
-      name: 'Máquina de generación de leads',
-      description: 'Sistema que combina una landing optimizada para conversión, workflows de automatización y un CRM conectado, de modo que cada visitante interesado se captura, se califica y se asigna sin intervención manual.',
-    },
-    {
-      '@type': 'DefinedTerm',
-      name: 'CRO (Conversion Rate Optimization)',
-      description: 'Disciplina que aumenta el porcentaje de visitantes que completan una acción de negocio, mediante investigación, jerarquía visual, reducción de fricción y medición continua — no mediante cambios estéticos.',
-    },
-    {
-      '@type': 'DefinedTerm',
-      name: 'Nurturing automático',
-      description: 'Secuencia de mensajes que educa a un prospecto a lo largo del tiempo hasta que está listo para comprar, disparada por su comportamiento y ejecutada sin que nadie escriba cada correo.',
-    },
-  ],
+  inLanguage: 'es',
+  publisher:  { '@id': PERSON_ID },
 }
 
 const servicesJsonLd = {
   '@context': 'https://schema.org',
   '@type':    'OfferCatalog',
-  name:       'Servicios de Nexxo',
-  provider:   { '@id': `${SITE_URL}/#organization` },
+  name:       `Servicios de ${SITE_NAME}`,
   itemListElement: [
-    ['Máquina de generación de leads', 'Landing de conversión, automatización y CRM conectados en un solo sistema.'],
-    ['Automatización con IA',          'Workflows que responden, califican y hacen seguimiento 24/7.'],
-    ['Diseño de producto SaaS',        'Interfaces que reducen el abandono en el onboarding y suben la activación.'],
-    ['Brand & web premium',            'Identidad y sitio construidos para convertir, con CRO y SEO técnico desde el inicio.'],
+    ['Producto digital y SaaS',            'Diseño de productos y aplicaciones: flujos, design system y UI de alta fidelidad.'],
+    ['Sitios web, del diseño al código',   'Diseño y desarrollo en Next.js, Framer o Shopify, con SEO técnico desde la base.'],
+    ['IA aplicada al diseño y al negocio', 'Funciones con modelos de lenguaje, asistentes y herramientas internas.'],
+    ['Automatización de procesos',         'Integraciones entre formularios, CRM, email, WhatsApp y analítica.'],
   ].map(([name, description]) => ({
     '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name, description, provider: { '@id': `${SITE_URL}/#organization` } },
+    itemOffered: { '@type': 'Service', name, description, provider: { '@id': PERSON_ID } },
   })),
 }
 
@@ -195,11 +175,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CustomCursor />
         <PageTransition />
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(glossaryJsonLd) }} />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
 
         {/* Both serve their script and post their beacons from this same

@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { buildAlternates } from '@/lib/seo'
 import { Link } from '@/lib/navigation'
-import { NosotrosProjects } from './NosotrosProjects'
+import { SobreMiProjects } from './SobreMiProjects'
 import { ProcesoCards } from './ProcesoCards'
+import { FoundadorBio } from './FoundadorBio'
+import { Capabilities } from '@/components/sections/Capabilities'
 import type { ProcesoStep } from './ProcesoCards'
 import { NexxoEstudio } from '@/components/estudio/NexxoEstudio'
 import { HeadlineReveal } from '@/components/motion/HeadlineReveal'
@@ -14,22 +16,23 @@ type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'nosotros.meta' })
+  const t = await getTranslations({ locale, namespace: 'sobreMi.meta' })
   return {
     title:       t('title'),
     description: t('description'),
-    alternates:  buildAlternates(locale, '/nosotros'),
+    alternates:  buildAlternates(locale, '/sobre-mi'),
   }
 }
 
 const eyebrow = 'font-mono text-[9px] uppercase tracking-[0.28em]'
 
-export default async function NosotrosPage({ params }: Props) {
+export default async function SobreMiPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations('nosotros')
+  const t = await getTranslations('sobreMi')
 
   const steps = t.raw('proceso.steps') as ProcesoStep[]
+  const tools = t.raw('herramientas.groups') as { title: string; items: string[] }[]
 
   return (
     <main className="bg-ink">
@@ -65,11 +68,19 @@ export default async function NosotrosPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Estudio 3D explorable (sustituye a la imagen hero estudio-hero.webp) */}
+        {/* Estudio 3D explorable: la trayectoria, contada objeto por objeto */}
         <div className="mt-[7vh] w-full">
           <NexxoEstudio copy={t.raw('estudio') as EstudioCopy} />
         </div>
       </section>
+
+      <section className="gutter-x pt-20 md:pt-28" data-reveal>
+        <FoundadorBio bioText={t('bio.text')} photoAlt={t('bio.photoAlt')} />
+      </section>
+
+      <div className="mt-20 md:mt-28">
+        <Capabilities />
+      </div>
 
       {/* ══ 4. PROCESO ═══════════════════════════════════════════════════════ */}
       <section className="pt-20 md:pt-28 pb-0">
@@ -81,6 +92,34 @@ export default async function NosotrosPage({ params }: Props) {
           <h2 className={`${eyebrow} text-paper/65`}>{t('proceso.label')}</h2>
         </div>
         <ProcesoCards steps={steps} />
+      </section>
+
+      <section className="gutter-x pt-20 md:pt-28 pb-20 md:pb-28">
+        <h2 className={`${eyebrow} text-paper/65 mb-4`}>{t('herramientas.label')}</h2>
+        <p
+          className="font-display font-semibold text-paper leading-[0.92] tracking-[-0.04em] mb-12 md:mb-16"
+          style={{ fontSize: 'clamp(2rem, 4vw, 4rem)' }}
+          data-words
+        >
+          {t('herramientas.headline')}
+        </p>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-[1.4vw]">
+          {tools.map(group => (
+            <div key={group.title} className="border-t border-paper/10 pt-5">
+              <h3 className={`${eyebrow} text-paper/65 mb-5`}>{group.title}</h3>
+              <ul className="flex flex-wrap gap-2" role="list">
+                {group.items.map(item => (
+                  <li
+                    key={item}
+                    className="font-mono text-paper/80 text-[11px] uppercase tracking-[0.14em] border border-line px-3 py-1.5"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ══ 5. TRABAJO SELECCIONADO ══════════════════════════════════════════ */}
@@ -105,7 +144,7 @@ export default async function NosotrosPage({ params }: Props) {
             {t('trabajo.ctaTodo')}
           </Link>
         </div>
-        <NosotrosProjects />
+        <SobreMiProjects />
       </section>
 
       {/* ══ 6. CTA ═══════════════════════════════════════════════════════════ */}

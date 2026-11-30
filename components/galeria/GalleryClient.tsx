@@ -9,7 +9,7 @@ import './gallery.css'
 const MARKUP = `<div id="vignette"></div>
 <div id="loader" role="status" aria-live="polite"><div class="box"><span class="eyebrow">Montando la galería…</span><div class="track"><div id="lbar"></div></div></div></div>
 <header id="top">
-  <a class="brand" href="/" aria-label="Nexxo, ir al inicio"><b>NEXXO</b><span class="eyebrow">Galería 3D de proyectos</span></a>
+  <a class="brand" href="/" aria-label="Alexander Moreno, ir al inicio"><b>ALEXANDER MORENO</b><span class="eyebrow">Galería 3D de proyectos</span></a>
   <button id="skip">Saltar intro</button>
   <a id="portfolio" href="/proyectos">Ver portafolio completo →</a>
 </header>
@@ -91,7 +91,7 @@ export function GalleryClient() {
   // del pop up no llega: cada bloque tardaba 1,5 s en aparecer.
   return (
     <main id="galeria-main" data-no-reveal>
-      <h1 className="sr-only">Galería 3D de proyectos de Nexxo</h1>
+      <h1 className="sr-only">Galería 3D de proyectos de Alexander Moreno</h1>
     </main>
   )
 }

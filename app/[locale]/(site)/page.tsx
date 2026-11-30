@@ -1,5 +1,6 @@
 import type { Metadata }  from 'next'
 import { buildAlternates } from '@/lib/seo'
+import { SITE_NAME, SITE_ROLE } from '@/lib/constants'
 import { HeroText }       from '@/components/sections/HeroText'
 import { StatsBar }       from '@/components/sections/StatsBar'
 import { SelectedWork }   from '@/components/sections/SelectedWork'
@@ -10,10 +11,10 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
-    // `absolute` skips the root `%s | Nexxo` template — without it the brand
-    // lands twice and the tail of the title gets truncated in the SERP.
-    title:       { absolute: 'Nexxo — Automatización con IA & Diseño que genera leads' },
-    description: 'Construimos máquinas de generación de leads para startups: diseño premium + automatización con IA + CRO. Pipeline lleno en piloto automático.',
+    // `absolute` skips the root `%s | Alexander Moreno` template — without it
+    // the name lands twice and the tail of the title gets truncated in the SERP.
+    title:       { absolute: `${SITE_NAME} — ${SITE_ROLE}` },
+    description: 'Diseño, construyo y automatizo productos digitales: UX/UI, sitios web, SaaS e inteligencia artificial aplicada. Portafolio de Alexander Moreno, Bogotá.',
     alternates:  buildAlternates(locale, ''),
   }
 }
@@ -22,9 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * The home, cut to five things: hero, the figures, the work, the clients and
  * the footer the layout already supplies.
  *
- * The sections that came off — services, process, the manifesto, "El sistema",
- * the FAQ and the journal — are untouched components that still render on
- * their own pages. Nothing was deleted, only taken out of the way in.
+ * Process and the FAQ live on their own pages (/sobre-mi, /contact)
+ * rather than here.
  */
 export default function HomePage() {
   return (

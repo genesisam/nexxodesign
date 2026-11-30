@@ -2,6 +2,7 @@
 
 import { z } from 'zod'
 import { resend } from '@/lib/resend'
+import { CONTACT_EMAIL } from '@/lib/constants'
 import { Resend } from 'resend'
 
 /**
@@ -14,7 +15,7 @@ import { Resend } from 'resend'
 
 
 const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
-const TO   = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? 'info@nexxodesign.com'
+const TO   = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? CONTACT_EMAIL
 
 export type NotifyState = {
   status:   'idle' | 'success' | 'error'
@@ -59,7 +60,7 @@ export async function notifyWhenAvailable(
 
   try {
     await resend().emails.send({
-      from:    `Nexxo Tienda <${FROM}>`,
+      from:    `Alexander Moreno · Tienda <${FROM}>`,
       to:      TO,
       replyTo: email,
       subject: `Lista de espera — ${product}`,

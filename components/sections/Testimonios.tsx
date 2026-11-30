@@ -102,18 +102,18 @@ const AVATAR_FG = ['#EFEBE3', '#EFEBE3', '#0E0E0E', '#EFEBE3', '#EFEBE3', '#EFEB
  * business are also not eligible for Google rich results — this is here for
  * semantic understanding and citability, not for stars in the SERP.
  */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexxodesign.com'
+import { PERSON_ID } from '@/lib/seo'
 
 function reviewsJsonLd(items: Testimonial[]) {
   return {
     '@context': 'https://schema.org',
-    '@type':    'Organization',
-    '@id':      `${SITE_URL}/#organization`,
+    '@type':    'Person',
+    '@id':      PERSON_ID,
     review: items.map(t => ({
       '@type':      'Review',
       reviewBody:   t.quote,
       author:       { '@type': 'Person', name: t.name, jobTitle: t.role, worksFor: { '@type': 'Organization', name: t.company } },
-      itemReviewed: { '@id': `${SITE_URL}/#organization` },
+      itemReviewed: { '@id': PERSON_ID },
     })),
   }
 }

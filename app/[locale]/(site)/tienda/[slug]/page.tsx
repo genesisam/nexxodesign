@@ -4,6 +4,7 @@ import NextImage from 'next/image'
 import { notFound } from 'next/navigation'
 import { getAllProducts, getAllProductSlugs, getProductBySlug } from '@/sanity/lib/product-data'
 import { buildAlternates, absoluteUrl } from '@/lib/seo'
+import { SITE_NAME, STUDIO_NAME } from '@/lib/constants'
 import { NexxoPortableText } from '@/components/portable-text'
 import { ProductGallery } from '@/components/store/ProductGallery'
 import { BuyPanel } from '@/components/store/BuyPanel'
@@ -30,11 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Written the way someone searches: the name, then what it is and where it
   // runs. The tagline already reads as a description on its own, and the price
   // belongs in the snippet — it is the first thing anyone wants to know.
-  // No "| Nexxo" here: the root layout's title template appends it. Social
+  // No site name here: the root layout's title template appends it. Social
   // cards do not go through that template, so they get it spelled out.
   const kind    = product.type === 'template' ? 'Template' : 'Componente'
   const title   = `${product.title} — ${kind} para Framer`
-  const ogTitle = `${title} | Nexxo`
+  const ogTitle = `${title} | ${SITE_NAME}`
   const price   = fromPrice(product)
 
   const description = [
@@ -106,7 +107,7 @@ export default async function ProductPage({ params }: Props) {
     url,
     category:     PRODUCT_TYPE_LABEL[product.type],
     image:        product.cover ? [absoluteUrl(locale, product.cover)] : undefined,
-    brand:        { '@type': 'Brand', name: 'Nexxo' },
+    brand:        { '@type': 'Brand', name: STUDIO_NAME },
     offers: offers.length
       ? offers
       : price !== null
@@ -114,7 +115,7 @@ export default async function ProductPage({ params }: Props) {
         : undefined,
   }
 
-  // Breadcrumbs are what let Google print "nexxodesign.com › Tienda ›
+  // Breadcrumbs are what let Google print "alexdesain.com › Tienda ›
   // TechSpecsViewer" instead of a bare URL under the title.
   const breadcrumbLd = {
     '@type': 'BreadcrumbList',

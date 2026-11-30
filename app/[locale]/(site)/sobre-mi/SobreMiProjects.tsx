@@ -57,7 +57,7 @@ async function getProjects(): Promise<Project[]> {
   return FALLBACK
 }
 
-export async function NosotrosProjects() {
+export async function SobreMiProjects() {
   const projects = await getProjects()
   const [featured, second] = projects
 

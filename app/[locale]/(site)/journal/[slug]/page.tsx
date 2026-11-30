@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from '@/sanity/lib/post-data'
 import { COVER_GRADIENT } from '@/types/post'
-import { buildAlternates, absoluteUrl, SITE_URL } from '@/lib/seo'
+import { buildAlternates, absoluteUrl, PERSON_ID } from '@/lib/seo'
 import { NexxoPortableText } from '@/components/portable-text'
 import { YouTubeEmbed } from '@/components/ui/YouTubeEmbed'
-import { SOCIAL_INSTAGRAM, SOCIAL_YOUTUBE, SOCIAL_LINKEDIN } from '@/lib/constants'
+import { SOCIAL_INSTAGRAM, SOCIAL_YOUTUBE, SOCIAL_LINKEDIN, SITE_NAME } from '@/lib/constants'
 import { NewsletterForm } from '../NewsletterForm'
 import { PostShareBar } from '../PostShareBar'
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title:       `${post.title} — Journal`,
     description: post.excerpt,
     alternates:  buildAlternates(locale, `/journal/${slug}`),
-    authors:     [{ name: post.author.name, url: absoluteUrl(locale, '/nosotros') }],
+    authors:     [{ name: post.author.name, url: absoluteUrl(locale, '/sobre-mi') }],
     keywords:    post.tags?.length ? post.tags : undefined,
     category:    post.category,
     openGraph: {
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description:   post.excerpt,
       type:          'article',
       url:           absoluteUrl(locale, `/journal/${slug}`),
-      siteName:      'Nexxo',
+      siteName:      SITE_NAME,
       locale,
       publishedTime: post.publishedAt,
       modifiedTime:  post.publishedAt,
@@ -124,14 +124,9 @@ export default async function PostPage({ params }: Props) {
       '@type':   'Person',
       name:      post.author.name,
       jobTitle:  post.author.role,
-      url:       absoluteUrl(locale, '/nosotros'),
+      url:       absoluteUrl(locale, '/sobre-mi'),
     },
-    publisher: {
-      '@type': 'Organization',
-      name:    'Nexxo',
-      url:     SITE_URL,
-      logo:    { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` },
-    },
+    publisher: { '@id': PERSON_ID },
     // Answer engines quote the lead: naming it explicitly keeps them from
     // stitching a summary out of navigation chrome.
     speakable: {

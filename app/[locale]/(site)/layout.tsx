@@ -28,7 +28,7 @@ export default function SiteLayout({
 
       <Nav />
       {/* La mano de bloques, en todo el sitio. Estaba montada solo en
-          /nosotros, así que el puntero cambiaba al pasar de una página a
+          /sobre-mi, así que el puntero cambiaba al pasar de una página a
           otra. Aquí se monta una vez para el segmento entero. */}
       <CursorVariant variant="lego" />
       {/* Sections enter as they are scrolled to, on every page in the segment.

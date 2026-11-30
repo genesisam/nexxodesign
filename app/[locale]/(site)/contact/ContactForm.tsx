@@ -3,6 +3,7 @@
 import { useActionState, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
+  CONTACT_EMAIL,
   CONTACT_WHATSAPP,
   CONTACT_CALENDLY,
   SOCIAL_INSTAGRAM,
@@ -86,10 +87,10 @@ export function ContactChannels() {
       <div>
         <p className={labelCls}>{t('emailLabel')}</p>
         <a
-          href="mailto:info@nexxodesign.com"
+          href={`mailto:${CONTACT_EMAIL}`}
           className="font-sans text-paper text-[15px] underline underline-offset-2 decoration-paper/25 hover:decoration-accent hover:text-accent-soft transition-colors duration-200"
         >
-          info@nexxodesign.com
+          {CONTACT_EMAIL}
         </a>
       </div>
 
@@ -182,6 +183,8 @@ export function ContactForm({ estimateSummary }: { estimateSummary?: EstimateVal
     { value: 'Web & landing', label: t('projectTypes.web') },
     { value: 'Identidad',     label: t('projectTypes.identidad') },
     { value: 'IA aplicada',   label: t('projectTypes.ia') },
+    { value: 'Colaboración',  label: t('projectTypes.colaboracion') },
+    { value: 'Empleo',        label: t('projectTypes.empleo') },
     { value: 'Otro',          label: t('projectTypes.otro') },
   ]
 

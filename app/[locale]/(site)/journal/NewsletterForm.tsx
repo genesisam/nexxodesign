@@ -12,11 +12,11 @@ export function NewsletterForm() {
     return (
       <div className="py-20 md:py-28 gutter-x bg-ink" role="status" aria-live="polite">
         <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-paper/65 mb-5">
-          Newsletter · Nexxo
+          Newsletter
         </p>
         <p className="font-display font-semibold text-paper leading-tight tracking-[-0.03em]"
            style={{ fontSize: 'clamp(1.6rem, 3vw, 2.8rem)' }}>
-          Estás dentro. Te avisamos con cada artículo nuevo.
+          Estás dentro. Te aviso con cada artículo nuevo.
         </p>
       </div>
     )
@@ -25,17 +25,17 @@ export function NewsletterForm() {
   return (
     <div className="py-20 md:py-28 gutter-x bg-ink">
       <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-paper/65 mb-5">
-        Newsletter · Nexxo
+        Newsletter
       </p>
       <h2
         className="font-display font-semibold text-paper leading-[0.92] tracking-[-0.04em] mb-3"
         style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3.2rem)' }}
       >
         Diseño, producto e IA.<br />
-        Sin ruido, cada dos semanas.
+        Solo cuando hay algo que contar.
       </h2>
       <p className="font-sans text-paper/70 text-[14px] leading-relaxed mb-10 max-w-[44ch]">
-        Ideas que usamos en proyectos reales. Nada de newsletters de LinkedIn en disfraz.
+        Ideas que uso en proyectos reales. Nada de posts de LinkedIn disfrazados de newsletter.
       </p>
 
       <form action={formAction} className="flex flex-col sm:flex-row gap-3 max-w-[480px]">

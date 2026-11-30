@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Sección "Built by ideas" de /nosotros: estudio 3D explorable + historias en HTML.
+ * Sección "Built by ideas" de /sobre-mi: estudio 3D explorable + historias en HTML.
  *
  * - Se monta solo cuando la sección entra en pantalla (póster mientras tanto).
  * - Desktop: GLB completo con intro de montaje (una vez por sesión) y clips.

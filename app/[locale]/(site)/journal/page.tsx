@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title:       'Journal',
-    description: 'Ideas sobre diseño de producto, IA aplicada y SaaS. Cada artículo tiene que ganarse su lugar.',
+    description: 'Ideas de Alexander Moreno sobre diseño de producto, IA aplicada y SaaS. Cada artículo tiene que ganarse su lugar.',
     alternates:  buildAlternates(locale, '/journal'),
     openGraph: {
-      title:       'Journal — Nexxo',
+      title:       'Journal — Alexander Moreno',
       description: 'Ideas sobre diseño de producto, IA aplicada y SaaS.',
       type:        'website',
     },
@@ -37,7 +37,7 @@ export default async function JournalPage() {
       {/* ══ TOPHEAD ═══════════════════════════════════════════════════════════ */}
       <section className="gutter-x pt-32 md:pt-44 pb-16 md:pb-20 border-b border-paper/10">
         <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-paper/65 mb-6">
-          Journal · Nexxo
+          Journal · Alexander Moreno
         </p>
         <h1
           className="font-display font-semibold text-paper leading-[0.88] tracking-[-0.04em] mb-7"
@@ -50,7 +50,7 @@ export default async function JournalPage() {
           className="font-sans text-paper/70 leading-relaxed max-w-[48ch]"
           style={{ fontSize: 'clamp(0.95rem, 1.3vw, 1.05rem)' }}
         >
-          Lo que aprendemos en proyectos reales. Sin relleno de contenido, sin posts de LinkedIn
+          Lo que aprendo en proyectos reales. Sin relleno, sin posts de LinkedIn
           disfrazados de insight.
         </p>
       </section>

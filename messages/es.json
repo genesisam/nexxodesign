@@ -1,16 +1,14 @@
 {
   "nav": {
     "proyectos": "Proyectos",
-    "estudio": "Estudio",
-    "journal": "Journal",
-    "tienda": "Tienda",
-    "contacto": "Contacto",
-    "cotiza": "Cotiza",
-    "cotizaProyecto": "Cotiza tu proyecto",
+    "exploraciones": "Exploraciones",
+    "sobreMi": "Sobre mí",
+    "cta": "Hablemos",
+    "ctaMovil": "Escríbeme",
     "agendarLlamada": "Agendar llamada",
     "cerrarMenu": "Cerrar menú",
     "abrirMenu": "Abrir menú",
-    "ariaLogo": "Nexxo — inicio"
+    "ariaLogo": "Alexander Moreno — inicio"
   },
   "footer": {
     "menuLabel": "MENU/",
@@ -19,155 +17,58 @@
     "socialsLabel": "SOCIALS/",
     "ciudad": "Bogotá,",
     "pais": "Colombia",
-    "newsletterText": "Recibe ideas sobre diseño, producto e IA — sin ruido.",
+    "newsletterText": "Notas sobre diseño, producto e IA aplicada. Solo cuando tengo algo que contar.",
     "emailPlaceholder": "tu@email.com",
     "ariaEmail": "Correo electrónico",
     "ariaSuscribirse": "Suscribirse",
     "exito": "¡Estás dentro! →",
     "privacidad": "Política de privacidad",
     "soporte": "Soporte",
-    "copyright": "© 2026 Nexxo Design. Todos los derechos reservados.",
+    "copyright": "© 2026 Alexander Moreno",
+    "estudioIntro": "Independent digital practice by Alexander Moreno.",
+    "estudioLink": "NexxoDesign — My independent digital studio",
     "navProyectos": "Proyectos",
-    "navEstudio": "Estudio",
+    "navExploraciones": "Exploraciones",
+    "navSobreMi": "Sobre mí",
     "navJournal": "Journal",
     "navTienda": "Tienda",
     "navContacto": "Contacto"
   },
   "hero": {
-    "eyebrow": "Automatización con IA & diseño que convierte — 2025",
-    "headline1": "Sistemas que generan",
-    "headline2": "leads en piloto",
-    "headline3": "automático.",
-    "body": "Diseño premium, automatización con IA y CRO. No un sitio web: un activo que trabaja 24/7.",
+    "eyebrow": "Alexander Moreno — Digital Designer & Creative Technologist",
+    "headline1": "Diseño, construyo",
+    "headline2": "y automatizo",
+    "headline3": "productos digitales.",
+    "body": "UX/UI, web y producto SaaS, con IA aplicada donde de verdad ahorra trabajo. Del primer boceto al producto en uso.",
     "ctaAgendar": "Agendar llamada",
-    "ctaTrabajo": "Ver resultados →"
+    "ctaTrabajo": "Ver proyectos →"
   },
   "selectedWork": {
-    "seccion": "01 — Work",
-    "headline": "El trabajo y sus números.",
-    "ctaTodo": "Ver más proyectos"
-  },
-  "capabilities": {
-    "seccion": "03 — Servicios",
-    "headline1": "Lo que",
-    "headline2": "entregamos",
-    "items": [
-      {
-        "label": "Máquina de generación de leads",
-        "outcome": "Landing de conversión, automatización y CRM conectados en un solo sistema. Cada lead entra, se califica solo y llega al comercial correcto sin que nadie copie datos a mano.",
-        "deliverables": [
-          "Landing + CRO",
-          "Nurturing automático",
-          "CRM conectado",
-          "Panel de métricas"
-        ],
-        "image": "/images/system/servicio-01-leads.webp",
-        "imageHint": "Embudo que recoge esferas y las entrega ordenadas por un conducto"
-      },
-      {
-        "label": "Automatización con IA",
-        "outcome": "Workflows que responden, califican y hacen seguimiento 24/7. Tu equipo deja de mover información entre herramientas y vuelve a dedicarse a cerrar.",
-        "deliverables": [
-          "Calificación con IA",
-          "Seguimiento por WhatsApp y email",
-          "Integraciones con tu stack",
-          "Reportes automáticos"
-        ],
-        "image": "/images/system/servicio-02-automatizacion.webp",
-        "imageHint": "Brazo robótico colocando piezas sobre una cinta transportadora iluminada"
-      },
-      {
-        "label": "Diseño de producto SaaS",
-        "outcome": "Interfaces que reducen el abandono en el onboarding y suben la activación. Diseñamos el camino más corto entre registrarse y ver valor por primera vez.",
-        "deliverables": [
-          "Research y flujos",
-          "Design system",
-          "UI de alta fidelidad",
-          "Handoff a desarrollo"
-        ],
-        "image": "/images/system/servicio-03-producto.webp",
-        "imageHint": "Capas de una interfaz en vidrio, apiladas y separadas en el aire"
-      },
-      {
-        "label": "Brand & web premium",
-        "outcome": "Identidad y sitio construidos para convertir, no para ganar premios. CRO, SEO técnico y Core Web Vitals cuidados desde el primer commit, no como parche final.",
-        "deliverables": [
-          "Identidad y sistema gráfico",
-          "Web en Next.js",
-          "SEO técnico",
-          "Medición y analítica"
-        ],
-        "image": "/images/system/servicio-04-brand.webp",
-        "imageHint": "Esfera pulida sostenida entre una lámina de vidrio y un bloque de piedra"
-      }
-    ]
-  },
-  "statement": {
-    "seccion": "04 — Filosofía",
-    "texto": "No vendemos diseño. Construimos sistemas que hacen crecer negocios —",
-    "acento": "y los números lo demuestran.",
-    "body": "La mayoría de los sitios web son folletos caros: se ven bien, ganan un premio y no mueven una sola cifra del negocio. Nosotros trabajamos al revés. Empezamos por el número que quieres cambiar —leads al mes, coste por oportunidad, velocidad de cierre— y desde ahí decidimos qué diseñar, qué automatizar y qué medir. Un proyecto de Nexxo entrega tres cosas conectadas: la interfaz que convierte, los workflows de IA que dan seguimiento sin intervención humana, y la instrumentación que te dice qué está funcionando. Por eso tomamos pocos clientes a la vez: un sistema de adquisición se construye entendiendo cómo vende tu equipo, no aplicando una plantilla. Si buscas un proveedor que entregue archivos y desaparezca, no somos nosotros.",
-    "cta": "Hablemos"
-  },
-  "transformacion": {
-    "seccion": "05 — El sistema",
-    "scrollHint": "Scroll to continue",
-    "slots": [
-      {
-        "label": "01",
-        "title": "Estrategia\nde adquisición",
-        "sub": "Definimos el funnel completo: quién entra, cómo se convierte y qué sistema lo automatiza."
-      },
-      {
-        "label": "02",
-        "title": "Diseño que\nvende",
-        "sub": "Landing, producto o app. Cada pixel optimizado para conversión, no para premios."
-      },
-      {
-        "label": "03",
-        "title": "IA &\nautomatización",
-        "sub": "Workflows de IA: nurturing automático, seguimiento de leads, respuestas 24/7 sin intervención humana."
-      },
-      {
-        "label": "04",
-        "title": "Integración\nde stack",
-        "sub": "CRM, email, WhatsApp, analytics. Todo conectado para que no se caiga ningún lead."
-      },
-      {
-        "label": "05",
-        "title": "Lanzamiento\ny datos",
-        "sub": "Salimos al mercado, medimos cada evento y optimizamos con datos reales, no suposiciones."
-      },
-      {
-        "label": "06",
-        "title": "Escala\nsin fricción",
-        "sub": "El sistema trabaja solo. Tú recibes los leads cualificados y cierras. Nosotros mantenemos la máquina."
-      }
-    ]
+    "seccion": "01 — Proyectos",
+    "headline": "Proyectos seleccionados.",
+    "ctaTodo": "Ver todos los proyectos"
   },
   "testimonios": {
     "seccion": "02 — Clientes",
-    "headline1": "Más que clientes.",
-    "headline2": "Socios.",
+    "headline1": "Lo que cuentan",
+    "headline2": "mis clientes.",
     "leerResenas": "Leer todas las reseñas →",
     "pausar": "Pausar",
     "reanudar": "Reanudar"
   },
-  "journal": {
-    "seccion": "07 — Journal",
-    "headline": "Ideas que\nimportan.",
-    "verTodos": "Ver todos los artículos del Journal →",
-    "leer": "Leer →"
-  },
-  "nosotros": {
+  "sobreMi": {
     "meta": {
-      "title": "Estudio",
-      "description": "Un estudio pequeño obsesionado con que el diseño trabaje para el negocio. Producto y web premium, de la estrategia al deploy."
+      "title": "Sobre mí",
+      "description": "Alexander Moreno, diseñador digital y creative technologist en Bogotá. Trayectoria, forma de trabajar y herramientas: diseño, UX/UI, desarrollo e IA aplicada."
     },
     "tophead": {
-      "eyebrow": "El Estudio",
-      "headline": "Un estudio pequeño, obsesionado con que el diseño trabaje para el negocio.",
-      "subhead": "Producto y web premium, de la estrategia al deploy. Pocos clientes, atención real."
+      "eyebrow": "Sobre mí",
+      "headline": "Trabajo donde el diseño, el código y la IA se encuentran.",
+      "subhead": "Soy Alexander Moreno. Trabajo de forma independiente desde Bogotá en diseño de producto, sitios web e inteligencia artificial aplicada, de la estrategia al deploy."
+    },
+    "bio": {
+      "text": "Me formé en diseño gráfico, crecí hacia la experiencia de usuario y el desarrollo frontend, y hoy sumo inteligencia artificial a todo eso. La mezcla tiene un objetivo simple: que lo que diseño se entienda, funcione y le sirva al negocio que lo necesita.",
+      "photoAlt": "Retrato de Alexander Moreno"
     },
     "estudio": {
       "label": "Built by ideas",
@@ -199,67 +100,196 @@
         "bricks": {
           "eyebrow": "03 — La filosofía",
           "title": "Cada detalle construye algo mayor.",
-          "body": "Nexxo conecta estrategia, diseño y desarrollo para construir experiencias digitales funcionales."
+          "body": "Mi trabajo conecta estrategia, diseño y desarrollo: cada decisión visual tiene que sostenerse también en el código y en el negocio."
         },
         "lamp": {
-          "eyebrow": "04 — Nexxo hoy",
+          "eyebrow": "04 — Hoy",
           "title": "Diseño con intención. Tecnología con propósito.",
-          "body": "Nexxo es un estudio enfocado en diseño y desarrollo de productos digitales, con atención directa y una visión que conecta el diseño con los objetivos del negocio.",
+          "body": "Hoy trabajo como diseñador independiente y creative technologist: diseño, construyo y automatizo productos digitales. NexxoDesign es mi estudio, la marca desde la que llevo los proyectos con clientes.",
           "cta": "Ver proyectos →"
         }
       }
     },
     "proceso": {
-      "label": "Cómo trabajamos",
+      "label": "Cómo trabajo",
       "steps": [
         {
           "num": "01",
           "title": "Estrategia",
           "sublabel": "Antes de diseñar, entender",
-          "desc": "Empezamos con un workshop de alineación donde mapeamos el negocio, los usuarios y el objetivo real del proyecto. Definimos KPIs de diseño, revisamos la competencia y establecemos qué métricas determinan el éxito.",
-          "desc2": "Sin esta base, el diseño es decoración cara. La mayoría de los proyectos fallidos tienen en común que empezaron sin entender a quién le hablan y por qué les importaría."
+          "desc": "Empiezo por el negocio, las personas que van a usar el producto y el objetivo real del proyecto. Reviso qué existe, qué hace la competencia y qué tendría que cambiar para poder decir que el proyecto funcionó.",
+          "desc2": "Sin esa base, el diseño es decoración cara. Prefiero hacer las preguntas incómodas al principio que descubrir las respuestas en producción."
         },
         {
           "num": "02",
           "title": "Diseño",
           "sublabel": "Alta fidelidad, iteración real",
-          "desc": "Construimos un sistema de componentes desde el primer sprint. Nada de wireframes en papel — vamos directo a alta fidelidad porque las decisiones reales se toman cuando se ve el producto real, no una aproximación.",
-          "desc2": "Cada ronda de feedback tiene una agenda y un criterio de aprobación. Iteramos rápido, documentamos las decisiones y mantenemos el diseño system como fuente única de verdad para el equipo de desarrollo."
+          "desc": "Trabajo con un sistema de componentes desde el principio y llego pronto a alta fidelidad, porque las decisiones de verdad se toman viendo algo cercano al producto final, no una aproximación.",
+          "desc2": "Cada ronda de revisión tiene un objetivo claro. Documento las decisiones para que el diseño siga siendo la referencia cuando empieza el desarrollo."
         },
         {
           "num": "03",
           "title": "Build",
           "sublabel": "Del diseño al código, sin pérdidas",
-          "desc": "Desarrollamos en Next.js con Tailwind o entregamos un handoff de producción con tokens, especificaciones y assets exportados listos para el dev. El diseño se ejecuta exactamente como se diseñó.",
-          "desc2": "Integramos Sanity como CMS headless para que el cliente pueda gestionar contenido sin depender de un desarrollador. Rendimiento, accesibilidad y SEO técnico son requisitos, no extras."
+          "desc": "Desarrollo en Next.js, Framer o Shopify, o preparo un handoff con tokens, especificaciones y assets para tu equipo técnico. Lo que se aprobó en diseño es lo que llega a producción.",
+          "desc2": "Cuando el proyecto lo pide, conecto un CMS como Sanity para que puedas editar sin depender de mí. Rendimiento, accesibilidad y SEO técnico son parte del trabajo, no un extra."
         },
         {
           "num": "04",
           "title": "Deploy & iteración",
-          "sublabel": "Lanzamos y seguimos",
-          "desc": "El lanzamiento no es el final del proyecto — es el inicio de la fase de datos. Configuramos analytics, definimos eventos clave y establecemos un ciclo de revisión post-lanzamiento.",
-          "desc2": "A los 30, 60 y 90 días revisamos las métricas y ajustamos lo que los datos indican. El proyecto termina cuando los números responden, no cuando el diseño está aprobado."
+          "sublabel": "Lanzar, medir, ajustar",
+          "desc": "El lanzamiento es el principio de la fase de datos. Dejo configurada la analítica y los eventos que importan para saber qué está funcionando y qué no.",
+          "desc2": "Con datos reales, ajusto lo que haga falta. Una mejora medida vale más que una opinión bien presentada."
+        }
+      ]
+    },
+    "herramientas": {
+      "label": "Herramientas",
+      "headline": "Con lo que trabajo.",
+      "groups": [
+        {
+          "title": "Diseño",
+          "items": [
+            "Figma",
+            "Framer",
+            "Blender"
+          ]
+        },
+        {
+          "title": "Desarrollo",
+          "items": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "GSAP",
+            "Three.js",
+            "Sanity",
+            "Shopify",
+            "Vercel"
+          ]
+        },
+        {
+          "title": "IA y automatización",
+          "items": [
+            "Claude",
+            "OpenAI",
+            "Gemini",
+            "Make",
+            "Zapier",
+            "HubSpot",
+            "Airtable"
+          ]
         }
       ]
     },
     "trabajo": {
-      "seccionLabel": "Trabajo seleccionado",
+      "seccionLabel": "Proyectos seleccionados",
       "headline": "Algunos proyectos.",
-      "ctaTodo": "Ver todo el trabajo →"
+      "ctaTodo": "Ver todos los proyectos →"
     },
     "cta": {
       "headline": "¿Construimos algo juntos?",
-      "button": "Cuéntanos tu proyecto →"
+      "button": "Cuéntame tu proyecto →"
+    },
+    "capacidades": {
+      "seccion": "Capacidades",
+      "headline1": "Lo que",
+      "headline2": "hago.",
+      "items": [
+        {
+          "label": "Producto digital y SaaS",
+          "outcome": "Diseño productos y aplicaciones desde la primera hipótesis hasta la interfaz final: flujos, arquitectura de información, design system y UI de alta fidelidad. Pienso en lo que el producto tiene que lograr —activación, retención, operación—, no solo en cómo se ve la pantalla.",
+          "deliverables": [
+            "Research y flujos",
+            "UX/UI de aplicaciones",
+            "Design system",
+            "Prototipos funcionales"
+          ]
+        },
+        {
+          "label": "Sitios web, del diseño al código",
+          "outcome": "Diseño y desarrollo sitios en Next.js, Framer o Shopify, con dirección de arte propia, animación cuando aporta y SEO técnico desde la base. Lo que se aprueba en diseño es lo que se publica: no hay una traducción intermedia donde se pierdan los detalles.",
+          "deliverables": [
+            "Dirección de arte",
+            "Next.js · Framer",
+            "E-commerce en Shopify",
+            "SEO técnico y rendimiento"
+          ]
+        },
+        {
+          "label": "IA aplicada al diseño y al negocio",
+          "outcome": "Integro modelos de lenguaje donde resuelven algo concreto: funciones dentro de un producto, asistentes que responden o califican, herramientas internas que convierten material en contenido. Y con el criterio para decir cuándo la IA no es la respuesta.",
+          "deliverables": [
+            "Funciones con LLM",
+            "Asistentes y agentes",
+            "Prototipos con IA",
+            "Flujos de contenido"
+          ]
+        },
+        {
+          "label": "Automatización de procesos",
+          "outcome": "Conecto formularios, CRM, email, WhatsApp y analítica para que la información llegue sola a donde se necesita. Menos tareas repetidas a mano y procesos que se pueden medir.",
+          "deliverables": [
+            "Integraciones entre herramientas",
+            "CRM y pipelines",
+            "Seguimiento automático",
+            "Paneles de métricas"
+          ]
+        }
+      ]
     }
+  },
+  "exploraciones": {
+    "meta": {
+      "title": "Exploraciones",
+      "description": "Productos propios, experimentos con 3D e interacción, e inteligencia artificial aplicada. Lo que Alexander Moreno construye cuando nadie se lo encarga."
+    },
+    "tophead": {
+      "eyebrow": "Exploraciones",
+      "headline": "Lo que construyo cuando nadie me lo encarga.",
+      "subhead": "Productos propios, experimentos con 3D e interacción, y pruebas con inteligencia artificial. Es donde aprendo lo que después llevo a los proyectos."
+    },
+    "ver": "Explorar →",
+    "items": [
+      {
+        "tag": "3D · WebGL",
+        "title": "Galería 3D",
+        "href": "/galeria",
+        "image": "/galeria/og.jpg",
+        "desc": "Los proyectos, colgados en una sala construida con bloques. Una escena navegable modelada en Blender y montada con Three.js."
+      },
+      {
+        "tag": "Productos propios",
+        "title": "Tienda",
+        "href": "/tienda",
+        "image": "/images/store/featuretabs.webp",
+        "desc": "Componentes y plantillas para Framer que diseño, desarrollo y publico. Lo que funciona en mis proyectos, empaquetado para que otros lo usen."
+      },
+      {
+        "tag": "IA aplicada",
+        "title": "Journal",
+        "href": "/journal",
+        "image": "/images/journal/ia-generativa-workflow-producto.webp",
+        "desc": "Mis videos de YouTube se convierten en borradores de artículo con un modelo de lenguaje. Los reviso y los edito, y solo entonces se publican."
+      },
+      {
+        "tag": "Creative coding",
+        "title": "Este sitio",
+        "href": "/sobre-mi",
+        "image": "/3d/estudio-poster.webp",
+        "desc": "Física en el inicio, un estudio 3D explorable en Sobre mí y transiciones de página propias. Cada interacción es una prueba de lo que la web puede hacer."
+      }
+    ]
   },
   "contact": {
     "meta": {
       "title": "Contacto",
-      "description": "Tomamos pocos proyectos para darle a cada uno la atención que merece. Cuéntanos qué quieres construir."
+      "description": "Proyectos nuevos, colaboraciones u oportunidades de trabajo. Escríbele a Alexander Moreno y recibe una respuesta personal."
     },
     "eyebrow": "Contacto · Hablemos",
-    "headline": "Cuéntanos qué quieres construir.",
-    "subhead": "Tomamos pocos proyectos para darle a cada uno la atención que merece. Si tienes algo serio en mente, hablemos.",
+    "headline": "Cuéntame qué quieres construir.",
+    "subhead": "Proyectos nuevos, colaboraciones con estudios y equipos, u oportunidades de trabajo. Leo cada mensaje y te respondo personalmente.",
     "estimador": {
       "titleLine1": "Estima tu",
       "titleLine2": "proyecto",
@@ -308,7 +338,7 @@
       "tipoProyecto": "Tipo de proyecto",
       "presupuesto": "Presupuesto aprox.",
       "mensaje": "Mensaje",
-      "mensajePlaceholder": "Cuéntanos sobre tu proyecto: qué quieres construir, en qué etapa estás y qué esperas de nosotros.",
+      "mensajePlaceholder": "Cuéntame qué quieres construir, en qué punto estás y qué esperas de mí.",
       "opcional": "(opcional)",
       "requerido": "Requerido.",
       "emailInvalido": "Email no válido.",
@@ -324,7 +354,7 @@
       "si": "Sí",
       "no": "No",
       "recibido": "Recibido.",
-      "recibidoDesc": "Te respondemos en menos de 24h hábiles. Mientras tanto, también puedes escribirnos directamente por WhatsApp.",
+      "recibidoDesc": "Te respondo en menos de 24 h hábiles. Si es urgente, también puedes escribirme por WhatsApp.",
       "otroMensaje": "← Enviar otro mensaje",
       "projectTypes": {
         "selecciona": "Selecciona una opción",
@@ -332,6 +362,8 @@
         "web": "Web & landing page",
         "identidad": "Identidad de marca",
         "ia": "IA aplicada",
+        "colaboracion": "Colaboración",
+        "empleo": "Oportunidad laboral",
         "otro": "Otro"
       },
       "budgets": {
@@ -343,10 +375,10 @@
       }
     },
     "channels": {
-      "waTitle": "Escríbenos por WhatsApp",
-      "waSubtitle": "Respuesta en minutos →",
-      "waMessage": "Hola Nexxo, quiero cotizar un proyecto…",
-      "callLabel": "Llamada de 20 min",
+      "waTitle": "Escríbeme por WhatsApp",
+      "waSubtitle": "Respuesta directa →",
+      "waMessage": "Hola Alexander, quiero contarte sobre un proyecto…",
+      "callLabel": "Llamada de 15 min",
       "callBtn": "Agenda una llamada →",
       "emailLabel": "Email",
       "ubicacionLabel": "Ubicación",
@@ -354,23 +386,19 @@
       "ubicacionLine2": "Remoto LATAM & global",
       "respuestaLabel": "Respuesta",
       "respuestaText": "< 24h hábiles",
-      "siguenos": "Síguenos"
+      "siguenos": "Sígueme"
     },
-    "submitNote": "Te respondemos en menos de 24 horas hábiles, con una propuesta concreta — no con un correo automático."
+    "submitNote": "Te respondo en menos de 24 horas hábiles, con una respuesta concreta — no con un correo automático."
   },
   "work": {
     "meta": {
       "title": "Proyectos",
-      "description": "Proyectos de diseño de producto y web premium para SaaS, fintech e IA."
+      "description": "Casos de estudio de Alexander Moreno: diseño de producto, UX/UI, sitios web y e-commerce para SaaS, fintech, IA y marcas de consumo."
     },
     "hero": {
-      "eyebrow": "Nexxo — Work",
-      "line1": "Producto y web",
-      "para": "para",
-      "conector": "e",
-      "acento2": "IA.",
-      "title": "Cosas que hemos construido.",
-      "lead": "Producto, web y marca para SaaS, fintech e IA. Hechos para convertir en pantalla y para funcionar fuera de ella."
+      "eyebrow": "Proyectos",
+      "title": "Proyectos seleccionados.",
+      "lead": "Producto, web y marca para SaaS, fintech, IA y comercio. Cada caso cuenta el problema, las decisiones y lo que se construyó."
     },
     "filtros": {
       "todos": "Todos",
@@ -393,67 +421,63 @@
     "siguienteLabel": "Siguiente proyecto",
     "volver": "← Volver a Proyectos",
     "verSitio": "Ver sitio ↗",
-    "cotiza": "Cotiza tu proyecto →",
+    "cotiza": "Cuéntame tu proyecto →",
     "verMas": "Ver más proyectos"
   },
   "notFound": {
     "label": "Error 404",
     "headline1": "Esta página",
     "headline2": "no existe.",
-    "body": "La URL que buscas no existe o fue movida. Vuelve al inicio o explora el trabajo.",
+    "body": "La URL que buscas no existe o cambió de lugar. Vuelve al inicio o mira los proyectos.",
     "ctaInicio": "Ir al inicio",
-    "ctaTrabajo": "Ver trabajo →"
+    "ctaTrabajo": "Ver proyectos →"
   },
   "faq": {
     "eyebrow": ">> FAQ",
     "heading1": "Preguntas",
     "heading2": "frecuentes",
-    "aside": "¿No encuentras lo que buscas? Escríbenos por WhatsApp.",
+    "aside": "¿No encuentras lo que buscas? Escríbeme por WhatsApp.",
     "aria": "Preguntas frecuentes",
     "items": [
       {
-        "q": "¿Qué hace exactamente Nexxo?",
-        "a": "Nexxo es un estudio especializado en construir sistemas de generación de leads para startups usando diseño premium, automatización con IA y CRO. No entregamos solo un sitio web — entregamos una máquina de adquisición que trabaja 24/7: landing optimizada, workflows de IA para nutrir leads automáticamente, CRM conectado y analytics para medir cada peso invertido."
+        "q": "¿Qué haces exactamente?",
+        "a": "Diseño y construyo productos digitales: interfaces y aplicaciones, sitios web, productos SaaS y las automatizaciones que los conectan con el resto del negocio. Uso inteligencia artificial donde resuelve algo concreto, tanto dentro de los productos como en mi propio proceso. Puedo encargarme de una parte —solo el diseño, solo el desarrollo— o del proyecto completo."
+      },
+      {
+        "q": "¿Trabajas solo o con un equipo?",
+        "a": "Trabajo de forma independiente: la persona con la que hablas es la que diseña y construye. Si un proyecto necesita algo que no hago, te lo digo al principio en lugar de subcontratarlo sin avisar."
+      },
+      {
+        "q": "¿Qué es NexxoDesign?",
+        "a": "Es mi estudio independiente: la marca comercial desde la que desarrollo proyectos y presto servicios digitales. No es una agencia con un equipo detrás; detrás estoy yo."
       },
       {
         "q": "¿Cuánto tiempo tarda un proyecto?",
-        "a": "Entre 4 y 12 semanas según el alcance. Un sistema de lead generation con landing + automatización tarda entre 4–6 semanas. Un producto SaaS completo (UX/UI + desarrollo) entre 8–12 semanas. Siempre con entregables semanales y comunicación directa."
-      },
-      {
-        "q": "¿Qué diferencia a Nexxo de una agencia de diseño tradicional?",
-        "a": "Las agencias de diseño entregan archivos. Nexxo entrega resultados medibles. Combinamos diseño de alta fidelidad con automatización de IA y CRO desde el día uno. Todos nuestros proyectos incluyen KPIs de negocio definidos al inicio y revisión de métricas a los 30, 60 y 90 días post-lanzamiento."
-      },
-      {
-        "q": "¿Trabajan solo con empresas en Colombia?",
-        "a": "No. Trabajamos con startups en toda LatAm (México, Argentina, Chile, Perú, Colombia) y con empresas internacionales que quieren entrar al mercado latinoamericano. Todos nuestros proyectos son remotos y entregamos en español e inglés."
-      },
-      {
-        "q": "¿Qué tipo de automatizaciones con IA implementan?",
-        "a": "Implementamos workflows que incluyen: seguimiento automático de leads por WhatsApp y email, chatbots con IA para calificación de prospectos, integración con CRMs (HubSpot, Notion, Airtable), pipelines de nurturing con IA generativa, y dashboards de analítica en tiempo real. Todo conectado a tu stack actual."
+        "a": "Depende del alcance. Como referencia, una landing o un sitio pequeño toma entre 4 y 6 semanas, y un producto SaaS con diseño y desarrollo, entre 8 y 12. Te doy un plazo concreto en la propuesta, después de entender qué necesitas."
       },
       {
         "q": "¿Cuánto cuesta un proyecto?",
-        "a": "Los proyectos comienzan desde $5,000 USD para landing pages de conversión con automatización básica. Los sistemas completos de lead generation con IA y diseño de producto oscilan entre $8,000 y $25,000 USD según el alcance. Usa el estimador en nuestra página de contacto para obtener un presupuesto personalizado en 2 minutos."
+        "a": "Los proyectos empiezan alrededor de 5.000 USD. Un producto o un sistema más completo suele estar entre 8.000 y 25.000 USD, según el alcance. Después de una primera llamada te envío una propuesta con alcance, plazos y precio."
       },
       {
-        "q": "¿Pueden trabajar con mi stack tecnológico actual?",
-        "a": "Sí. Desarrollamos principalmente en Next.js, Tailwind y Sanity CMS, pero nos integramos con cualquier stack: Webflow, Shopify, WordPress, HubSpot, Salesforce, Zapier, Make y herramientas de IA como OpenAI, Anthropic y Google Gemini."
+        "q": "¿Cómo usas la inteligencia artificial?",
+        "a": "En tres frentes. En productos: funciones con modelos de lenguaje, asistentes que responden o califican, búsqueda y clasificación. En procesos: flujos que mueven información entre formularios, CRM, email y WhatsApp sin trabajo manual. Y en mi propio trabajo: este sitio, por ejemplo, convierte mis videos de YouTube en borradores de artículo que reviso antes de publicar."
       },
       {
-        "q": "¿Qué garantías ofrecen?",
-        "a": "Todos los proyectos incluyen: entregables semanales documentados, revisiones ilimitadas dentro del alcance definido, handoff completo con código fuente o archivos de diseño, 30 días de soporte post-lanzamiento y revisión de métricas a los 30 y 60 días."
+        "q": "¿Con qué herramientas trabajas?",
+        "a": "Diseño en Figma y Framer, y desarrollo principalmente en Next.js, React, Tailwind y Sanity; para e-commerce, Shopify. Me integro con lo que ya uses —Webflow, WordPress, HubSpot, Salesforce, Zapier, Make— y con modelos de OpenAI, Anthropic y Google Gemini."
       },
       {
-        "q": "¿Nexxo es una agencia de automatización con IA en Colombia?",
-        "a": "Somos un estudio con base en Bogotá que combina tres disciplinas que normalmente se contratan por separado: diseño de producto, automatización con IA y CRO. Operamos de forma remota para toda LatAm y para empresas internacionales que entran al mercado latinoamericano. La diferencia con una agencia de automatización pura es que también diseñamos la interfaz por la que entra el lead; la diferencia con un estudio de diseño es que conectamos esa interfaz a un sistema que da seguimiento solo."
+        "q": "¿Trabajas con clientes fuera de Colombia?",
+        "a": "Sí. Trabajo en remoto desde Bogotá con clientes de Latinoamérica y de otros mercados, en español y en inglés."
       },
       {
-        "q": "¿Implementan el CRM o solo lo conectan?",
-        "a": "Ambas cosas, según lo que tengas. Si ya usas HubSpot, Notion, Airtable o Salesforce, conectamos tus formularios y workflows a esa instancia y respetamos tu estructura de datos. Si no tienes CRM, lo montamos desde cero: definimos las etapas del pipeline con tu equipo comercial, configuramos los campos que de verdad se van a llenar y automatizamos la asignación de leads. En los dos casos entregamos documentación para que tu equipo lo opere sin depender de nosotros."
+        "q": "¿Estás abierto a colaboraciones u oportunidades laborales?",
+        "a": "Sí. Además de proyectos con clientes, colaboro con estudios y equipos de producto, y converso sobre roles de diseño de producto o creative technology. Escríbeme con un poco de contexto y te respondo."
       },
       {
-        "q": "¿Cómo funciona la generación de leads B2B con este sistema?",
-        "a": "El sistema tiene cuatro piezas. Primero, una landing diseñada para una intención concreta, no una home genérica. Segundo, la calificación automática: el formulario y los workflows de IA clasifican al prospecto por presupuesto, urgencia y encaje antes de que nadie lo mire. Tercero, el nurturing: quien no está listo entra en una secuencia por email y WhatsApp que lo educa durante semanas. Cuarto, la medición: cada evento queda registrado para que sepas qué canal trae oportunidades reales y cuál solo trae tráfico."
+        "q": "¿Qué pasa después del lanzamiento?",
+        "a": "Te entrego el código o los archivos de diseño, la documentación necesaria para operar sin depender de mí y un periodo de soporte que acordamos en la propuesta. Si el proyecto lo pide, seguimos trabajando en mejoras con datos reales."
       }
     ]
   }

@@ -6,7 +6,8 @@ import { useActionState, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { subscribeNewsletter } from '@/app/[locale]/(site)/journal/actions'
-import { SOCIAL_INSTAGRAM, SOCIAL_BEHANCE, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE } from '@/lib/constants'
+import { SOCIAL_INSTAGRAM, SOCIAL_BEHANCE, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE, STUDIO_URL } from '@/lib/constants'
+import { NexxoLogo } from '@/components/ui/NexxoLogo'
 
 function IconInstagram() {
   return (
@@ -232,11 +233,12 @@ export function Footer() {
   }, [])
 
   const FOOTER_NAV = [
-    { href: '/proyectos' as const, label: t('navProyectos') },
-    { href: '/nosotros' as const, label: t('navEstudio')   },
-    { href: '/journal' as const,  label: t('navJournal')   },
-    { href: '/tienda' as const,   label: t('navTienda')    },
-    { href: '/contact' as const,  label: t('navContacto')  },
+    { href: '/proyectos' as const,     label: t('navProyectos')     },
+    { href: '/exploraciones' as const, label: t('navExploraciones') },
+    { href: '/sobre-mi' as const,      label: t('navSobreMi')       },
+    { href: '/journal' as const,       label: t('navJournal')       },
+    { href: '/tienda' as const,        label: t('navTienda')        },
+    { href: '/contact' as const,       label: t('navContacto')      },
   ]
 
   return (
@@ -312,9 +314,9 @@ export function Footer() {
         <p
           ref={markRef}
           aria-hidden
-          className="footer-wordmark font-display font-semibold text-paper leading-none select-none"
+          className="footer-wordmark font-display font-semibold text-paper leading-none whitespace-nowrap select-none"
         >
-          NEXXO
+          ALEXANDER MORENO
         </p>
       </div>
 
@@ -333,6 +335,19 @@ export function Footer() {
             {t('soporte')}
           </Link>
         </div>
+        <p className="font-mono text-smoke/70 text-[9px] uppercase tracking-[0.2em] leading-relaxed md:text-center">
+          {t('estudioIntro')}{' '}
+          <a
+            href={STUDIO_URL}
+            target="_blank"
+            rel="noopener"
+            className="whitespace-nowrap text-paper/70 hover:text-paper transition-colors duration-200"
+          >
+            <NexxoLogo markOnly className="inline-block h-[1.1em] w-auto align-[-0.2em] mr-1.5" />
+            <span className="whitespace-normal">{t('estudioLink')}</span>
+            <span aria-hidden> ↗</span>
+          </a>
+        </p>
         <span className="font-mono text-smoke/70 text-[9px] uppercase tracking-[0.2em]">
           {t('copyright')}
         </span>
