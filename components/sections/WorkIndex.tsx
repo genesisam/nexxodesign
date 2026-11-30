@@ -168,9 +168,12 @@ export function WorkIndex({ projects = [] }: { projects?: Project[] }) {
   return (
     <main className="bg-ink text-paper">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      {/* El relleno inferior es el de la marca nueva (pb-8/pb-10, más ceñido);
+          el cuerpo del título viene de la escala común, `text-portada`, que es
+          justamente lo que el refactor de tipografía vino a centralizar — así
+          que el `fontSize` suelto que había aquí se va. */}
       <section className="wl-hero gutter-x pt-32 md:pt-40 pb-8 md:pb-10">
-        <h1 className="font-display font-medium leading-[0.92] tracking-[-0.055em] text-paper"
-            style={{ fontSize: 'clamp(2.6rem, 7vw, 9.5rem)' }}>
+        <h1 className="font-display font-medium leading-[0.92] tracking-[-0.055em] text-paper text-portada">
           {t('hero.title')}
         </h1>
         <p className="mt-5 max-w-[52ch] font-body text-[clamp(1rem,1.35vw,1.4rem)] leading-snug text-smoke md:mt-6">

@@ -3,6 +3,16 @@
 **Fecha:** 18 de noviembre de 2026
 **Sitio:** https://nexxodesign.com
 **Repositorio:** rama `main`, commit base `a7dde13`
+
+> [!NOTE]
+> **Posterior a esta auditoría**, el sitio pasó a ser el portafolio personal de
+> Alexander Moreno en `alexdesain.com`, con NexxoDesign como su estudio, y
+> `/nosotros` se renombró a `/sobre-mi`. Este informe se deja tal cual porque
+> es el registro de lo que se midió el 18 de noviembre, con las URL que
+> existían entonces: reescribirlo haría que las mediciones pareciesen tomadas
+> sobre un sitio que aún no existía. Las correcciones de código sí se
+> trasladaron a la marca nueva; los hallazgos y los números siguen siendo
+> válidos, solo cambian los nombres de las rutas.
 **Stack:** Next.js 15.5.19 (App Router) · React 19 · Tailwind 3.4 · next-intl 4 · Sanity · GSAP + Lenis + Three.js · desplegado en Vercel
 
 ---
