@@ -123,9 +123,6 @@ export function PhysicsStickerWall({
       const body = Query.point(bodies, point)[0]
       if (!body) return
       event.preventDefault()
-      // Suppress panning only now that a sticker is genuinely held, so the
-      // gesture belongs to the drag instead of to the page scroll.
-      frame.style.touchAction = 'none'
       frame.setPointerCapture(event.pointerId)
       Sleeping.set(body, false)
       Body.setStatic(body, true)
@@ -142,9 +139,6 @@ export function PhysicsStickerWall({
     }
 
     const releaseSticker = () => {
-      // Reset before the guard: if a drag ever fails to start cleanly, the page
-      // must not be left unscrollable.
-      frame.style.touchAction = ''
       if (!dragging) return
       const { body, samples } = dragging
       const first = samples[0]
@@ -159,8 +153,6 @@ export function PhysicsStickerWall({
       Sleeping.set(body, false)
       Body.setVelocity(body, velocity)
       dragging = null
-      // Hand scrolling back to the page.
-      frame.style.touchAction = ''
     }
 
     const onPointerUp = (event: PointerEvent) => {
@@ -220,10 +212,9 @@ export function PhysicsStickerWall({
          dragging with a pointer — there is nothing here for a keyboard or a
          screen reader to do, and every sticker is already alt="". */
       aria-hidden="true"
-      /* No `touch-none` here: this layer covers the whole 100svh hero, and
-         touch-action:none swallows the scroll gesture — on a phone the home
-         page could not be scrolled at all. Dragging sets it on the element
-         only while a sticker is actually held. */
+      /* No `touch-none` on this layer: it covers the whole 100svh hero, and
+         touch-action:none here would swallow the scroll gesture, leaving the
+         home page unscrollable on a phone. It goes on each sticker instead. */
       className={`absolute inset-0 overflow-hidden ${className}`}
       style={{ backgroundColor }}
     >
@@ -234,7 +225,13 @@ export function PhysicsStickerWall({
             if (element) elementRefs.current.set(sticker.id, element)
             else elementRefs.current.delete(sticker.id)
           }}
-          className="absolute left-0 top-0 select-none overflow-hidden shadow-[0_12px_24px_rgba(0,0,0,0.28)] will-change-transform"
+          /* `touch-none` on the sticker itself. The browser decides whether a
+             touch is a scroll when the finger lands, before any pointerdown
+             handler runs, so setting touch-action from JS at that point was
+             already too late: grabbing a sticker scrolled the page and the
+             browser cancelled the drag. Touching the empty background still
+             scrolls. */
+          className="absolute left-0 top-0 select-none touch-none overflow-hidden shadow-[0_12px_24px_rgba(0,0,0,0.28)] will-change-transform"
           style={{ width: sticker.width, height: sticker.height, borderRadius }}
         >
           <img src={sticker.src} alt="" draggable={false} className="h-full w-full object-cover pointer-events-none" />
