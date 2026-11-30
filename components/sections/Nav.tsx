@@ -1,19 +1,22 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/lib/navigation'
 import { CONTACT_CALENDLY } from '@/lib/constants'
-import { NexxoLogo } from '@/components/ui/NexxoLogo'
+import { Wordmark } from '@/components/ui/Wordmark'
 import { useLenis } from '@/components/motion/SmoothScrollProvider'
 
 const NAV_KEYS = [
-  { href: '/proyectos', key: 'proyectos' },
-  { href: '/nosotros', key: 'estudio'   },
-  { href: '/journal',  key: 'journal'   },
-  { href: '/tienda',   key: 'tienda'    },
-  { href: '/contact',  key: 'contacto'  },
+  { href: '/proyectos',     key: 'proyectos',     also: [] },
+  { href: '/exploraciones', key: 'exploraciones', also: ['/galeria'] },
+  { href: '/journal',       key: 'journal',       also: [] },
+  { href: '/tienda',        key: 'tienda',        also: [] },
+  { href: '/sobre-mi',      key: 'sobreMi',       also: [] },
 ] as const
+
+const isCurrent = (pathname: string, href: string, also: readonly string[]) =>
+  [href, ...also].some(p => pathname === p || pathname.startsWith(`${p}/`))
 
 export function Nav() {
   const [open, setOpen]         = useState(false)
@@ -21,6 +24,8 @@ export function Nav() {
   const pathname              = usePathname()
   const lenis                 = useLenis()
   const t                     = useTranslations('nav')
+  const panel                 = useRef<HTMLDivElement>(null)
+  const toggle                = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -28,6 +33,61 @@ export function Nav() {
   }, [open])
 
   useEffect(() => { setOpen(false) }, [pathname])
+
+  /**
+   * The fullscreen menu stays mounted so it can fade, which used to mean its
+   * seven links were tab stops on every page — including desktop, where the
+   * panel is invisible. Tabbing past the header sent focus into nothing: no
+   * outline anywhere on screen for seven presses. `inert` on the closed panel
+   * takes it out of the tab order and out of the accessibility tree while the
+   * opacity transition keeps working.
+   *
+   * The rest is what `aria-modal` promises and has to be implemented: focus
+   * goes into the panel when it opens, Tab cycles inside it, Escape closes it,
+   * and focus returns to the button that opened it.
+   */
+  useEffect(() => {
+    if (!open) return
+    const box = panel.current
+    if (!box) return
+
+    const focusables = () =>
+      Array.from(box.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'))
+
+    focusables()[0]?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const items = focusables()
+      if (items.length === 0) return
+      const first = items[0]
+      const last  = items[items.length - 1]
+      const active = document.activeElement
+
+      // Wrap at both ends, and pull focus back in if it has escaped the panel.
+      if (event.shiftKey && (active === first || !box.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !box.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      // Only reclaim focus if it is still inside the panel we are closing —
+      // a click on a nav link navigates and should not yank focus backwards.
+      if (box.contains(document.activeElement)) toggle.current?.focus()
+    }
+  }, [open])
 
   // Once the page has scrolled at all, the bar needs a surface of its own:
   // over article text `mix-blend-difference` inverts per-pixel and the links
@@ -83,13 +143,12 @@ export function Nav() {
             className="text-paper"
             onClick={() => setOpen(false)}
           >
-            <NexxoLogo className="h-6 md:h-7 w-auto" />
+            <Wordmark className="text-[17px] md:text-[19px]" />
           </Link>
 
-          <ul className="hidden md:flex items-center gap-6 rounded-xl border border-paper/15 bg-ink/65 px-5 py-3 shadow-sm backdrop-blur-md" role="list">
-            {NAV_KEYS.map(({ href, key }) => {
-              const isActive =
-                pathname === href || pathname.startsWith(href)
+          <ul className="hidden lg:flex items-center gap-6 rounded-xl border border-paper/15 bg-ink/65 px-5 py-3 shadow-sm backdrop-blur-md" role="list">
+            {NAV_KEYS.map(({ href, key, also }) => {
+              const isActive = isCurrent(pathname, href, also)
               return (
                 <li key={href}>
                   <Link
@@ -114,7 +173,7 @@ export function Nav() {
             })}
           </ul>
 
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             <Link
               href="/contact"
               className="group relative inline-flex items-center overflow-hidden rounded-xl
@@ -131,7 +190,7 @@ export function Nav() {
                            transition-transform duration-300 ease-out group-hover:scale-y-100"
               />
               <span className="relative transition-colors duration-300 group-hover:text-paper">
-                {t('cotiza')}
+                {t('cta')}
               </span>
             </Link>
           </div>
@@ -141,9 +200,12 @@ export function Nav() {
 
       {/* Botón hamburguesa */}
       <button
-        className="md:hidden fixed top-0 right-0 z-[60] h-16 w-16 flex items-center justify-center"
+        ref={toggle}
+        type="button"
+        className="lg:hidden fixed top-0 right-0 z-[60] h-16 md:h-20 w-16 flex items-center justify-center"
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
+        aria-controls="menu-movil"
         aria-label={open ? t('cerrarMenu') : t('abrirMenu')}
       >
         <span className="sr-only">{open ? t('cerrarMenu') : t('abrirMenu')}</span>
@@ -165,9 +227,15 @@ export function Nav() {
 
       {/* Menú fullscreen mobile */}
       <div
+        ref={panel}
+        id="menu-movil"
         role="dialog"
         aria-modal="true"
         aria-label="Menú"
+        // Closed: out of the tab order and out of the accessibility tree, while
+        // still able to fade. `hidden` would kill the transition; `inert` does
+        // not. Supported in every browser this site targets.
+        inert={!open}
         className={[
           'fixed inset-0 z-40 bg-ink flex flex-col justify-between px-6 pt-28 pb-12',
           'transition-opacity duration-300',
@@ -175,9 +243,8 @@ export function Nav() {
         ].join(' ')}
       >
         <ul className="space-y-1" role="list">
-          {NAV_KEYS.map(({ href, key }) => {
-            const isActive =
-              pathname === href || pathname.startsWith(href)
+          {NAV_KEYS.map(({ href, key, also }) => {
+            const isActive = isCurrent(pathname, href, also)
             return (
               <li key={href}>
                 <Link
@@ -200,7 +267,7 @@ export function Nav() {
             className="flex items-center justify-center font-mono text-xs uppercase tracking-widest bg-accent text-paper w-full py-4"
             onClick={() => setOpen(false)}
           >
-            {t('cotizaProyecto')}
+            {t('ctaMovil')}
           </Link>
           <a
             href={CONTACT_CALENDLY}

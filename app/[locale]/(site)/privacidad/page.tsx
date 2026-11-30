@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildAlternates } from '@/lib/seo'
+import { CONTACT_EMAIL } from '@/lib/constants'
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -8,7 +9,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title:       'Política de privacidad',
-    description: 'Cómo recopilamos, usamos y protegemos tu información personal en Nexxo Design.',
+    description: 'Cómo recopilo, uso y protejo tu información personal en alexdesain.com, el sitio de Alexander Moreno.',
     alternates:  buildAlternates(locale, '/privacidad'),
   }
 }
@@ -19,13 +20,13 @@ export default function PrivacidadPage() {
 
       <Link
         href="/"
-        className="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent transition-colors duration-200 inline-flex items-center gap-2 mb-12 md:mb-16"
+        className="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent-soft transition-colors duration-200 inline-flex items-center gap-2 mb-12 md:mb-16"
       >
         ← Volver al inicio
       </Link>
 
       <div className="max-w-[72ch]">
-        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-accent mb-6">
+        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-accent-soft mb-6">
           Legal
         </p>
         <h1
@@ -37,23 +38,24 @@ export default function PrivacidadPage() {
         <div className="font-sans text-paper/65 text-[15px] leading-relaxed space-y-8">
 
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/60">
-            Última actualización: junio 2026
+            Última actualización: noviembre 2026
           </p>
 
           <section>
             <h2 className="font-display font-semibold text-paper text-xl tracking-[-0.02em] mb-3">
-              1. Quiénes somos
+              1. Quién soy
             </h2>
             <p>
-              Nexxo Design (&quot;Nexxo&quot;, &quot;nosotros&quot;) es un estudio de diseño de producto y web
-              con sede en Bogotá, Colombia. Esta política describe cómo manejamos la
-              información que recopilamos cuando visitas nuestro sitio web o nos contactas.
+              Este sitio pertenece a Alexander Moreno, diseñador digital independiente con
+              base en Bogotá, Colombia, que presta sus servicios también bajo la marca
+              NexxoDesign. Esta política describe cómo manejo la información que recopilo
+              cuando visitas este sitio o me contactas.
             </p>
           </section>
 
           <section>
             <h2 className="font-display font-semibold text-paper text-xl tracking-[-0.02em] mb-3">
-              2. Información que recopilamos
+              2. Información que recopilo
             </h2>
             <ul className="space-y-2 list-none">
               {[
@@ -63,7 +65,7 @@ export default function PrivacidadPage() {
                 'Información del proyecto que compartes voluntariamente al solicitar una cotización.',
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="text-accent mt-1 shrink-0">—</span>
+                  <span className="text-accent-soft mt-1 shrink-0">—</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -72,17 +74,17 @@ export default function PrivacidadPage() {
 
           <section>
             <h2 className="font-display font-semibold text-paper text-xl tracking-[-0.02em] mb-3">
-              3. Cómo usamos tu información
+              3. Cómo uso tu información
             </h2>
             <ul className="space-y-2 list-none">
               {[
                 'Responder a tu consulta o solicitud de cotización.',
                 'Enviarte el newsletter si te suscribiste (puedes darte de baja en cualquier momento).',
-                'Mejorar nuestro sitio web y servicios.',
-                'No vendemos, alquilamos ni compartimos tu información con terceros con fines comerciales.',
+                'Mejorar este sitio y mis servicios.',
+                'No vendo, alquilo ni comparto tu información con terceros con fines comerciales.',
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="text-accent mt-1 shrink-0">—</span>
+                  <span className="text-accent-soft mt-1 shrink-0">—</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -94,8 +96,8 @@ export default function PrivacidadPage() {
               4. Cookies
             </h2>
             <p>
-              Nuestro sitio puede usar cookies técnicas esenciales para el funcionamiento
-              correcto de la web. No usamos cookies de seguimiento de terceros ni publicidad
+              Este sitio puede usar cookies técnicas esenciales para el funcionamiento
+              correcto de la web. No uso cookies de seguimiento de terceros ni publicidad
               comportamental.
             </p>
           </section>
@@ -106,12 +108,12 @@ export default function PrivacidadPage() {
             </h2>
             <p>
               Tienes derecho a acceder, corregir o eliminar tu información personal.
-              Para cualquier solicitud, escríbenos a{' '}
+              Para cualquier solicitud, escríbeme a{' '}
               <a
-                href="mailto:info@nexxodesign.com"
-                className="text-accent hover:underline"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-accent-soft hover:underline"
               >
-                info@nexxodesign.com
+                {CONTACT_EMAIL}
               </a>
               .
             </p>
@@ -122,7 +124,7 @@ export default function PrivacidadPage() {
               6. Cambios a esta política
             </h2>
             <p>
-              Podemos actualizar esta política ocasionalmente. Te notificaremos por email si
+              Puedo actualizar esta política ocasionalmente. Te lo notificaré por email si
               eres suscriptor del newsletter. El uso continuado del sitio después de los
               cambios implica aceptación de la nueva política.
             </p>
@@ -134,8 +136,8 @@ export default function PrivacidadPage() {
             </h2>
             <p>
               Para preguntas sobre privacidad:{' '}
-              <a href="mailto:info@nexxodesign.com" className="text-accent hover:underline">
-                info@nexxodesign.com
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-soft hover:underline">
+                {CONTACT_EMAIL}
               </a>
             </p>
           </section>

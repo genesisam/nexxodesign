@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { resend } from '@/lib/resend'
+import { CONTACT_EMAIL } from '@/lib/constants'
 import { Resend } from 'resend'
 import { verifyWebhookSignature } from '@/lib/lemonsqueezy-signature'
 
@@ -29,8 +30,8 @@ const STATE_ID = 'automation.lemonsqueezy'
 /** Enough history to cover a retry storm without the document growing forever. */
 const KEEP_IDS = 200
 
-const FROM   = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
-const TO     = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? 'info@nexxodesign.com'
+const FROM   = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
+const TO     = process.env.NOTIFY_EMAIL ?? process.env.RESEND_TO_EMAIL ?? CONTACT_EMAIL
 
 type SeenState = { ids?: string[] }
 
@@ -155,7 +156,7 @@ export async function POST(request: Request) {
 
   try {
     await resend().emails.send({
-      from:    `Nexxo Tienda <${FROM}>`,
+      from:    `Alexander Moreno · Tienda <${FROM}>`,
       to:      TO,
       replyTo: email || undefined,
       subject: event === 'order_created'

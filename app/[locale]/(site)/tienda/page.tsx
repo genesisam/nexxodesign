@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getAllProducts } from '@/sanity/lib/product-data'
 import { buildAlternates, absoluteUrl } from '@/lib/seo'
+import { SITE_NAME, STUDIO_NAME } from '@/lib/constants'
 import { StoreCatalog } from '@/components/store/StoreCatalog'
 import { Accordion } from '@/components/store/Accordion'
 import type { ProductFaqItem } from '@/types/product'
@@ -9,10 +10,10 @@ type Props = { params: Promise<{ locale: string }> }
 
 export const revalidate = 3600
 
-// No "| Nexxo": the root layout's title template appends it. Social cards skip
-// that template, so OG_TITLE spells it out.
+// No site name in TITLE: the root layout's title template appends it. Social
+// cards skip that template, so OG_TITLE spells it out.
 const TITLE    = 'Componentes y templates para Framer en español'
-const OG_TITLE = `${TITLE} | Nexxo`
+const OG_TITLE = `${TITLE} | ${SITE_NAME}`
 const DESCRIPTION =
   'Componentes de código y templates para Framer: reservas, calificación de leads, reseñas con Supabase, fichas técnicas y tiendas completas. Pago único, en español.'
 
@@ -117,7 +118,7 @@ export default async function TiendaPage({ params }: Props) {
       {/* ══ TOPHEAD ═══════════════════════════════════════════════════════════ */}
       <section className="gutter-x pt-32 md:pt-44 pb-16 md:pb-20 border-b border-paper/10">
         <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-paper/65 mb-6">
-          Tienda · Nexxo
+          Tienda · {STUDIO_NAME}
         </p>
         <h1
           className="font-display font-semibold text-paper leading-[0.88] tracking-[-0.04em] mb-7 text-portada"
@@ -126,8 +127,7 @@ export default async function TiendaPage({ params }: Props) {
           para Framer.
         </h1>
         <p
-          className="font-sans text-paper/70 leading-relaxed max-w-[48ch]"
-          style={{ fontSize: 'clamp(0.95rem, 1.3vw, 1.05rem)' }}
+          className="font-sans text-paper/70 leading-relaxed max-w-[48ch] text-cuerpo-sm"
         >
           Piezas que salieron de proyectos reales, no de una lista de ideas. Pago único,
           actualizaciones incluidas y soporte de quien las construyó.

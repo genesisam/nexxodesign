@@ -2,11 +2,12 @@
 
 import { z } from 'zod'
 import { resend } from '@/lib/resend'
+import { CONTACT_EMAIL } from '@/lib/constants'
 import { Resend } from 'resend'
 
 
-const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
-const TO   = process.env.RESEND_TO_EMAIL   ?? 'info@nexxodesign.com'
+const FROM = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
+const TO   = process.env.RESEND_TO_EMAIL   ?? CONTACT_EMAIL
 
 export type NewsletterState = {
   status:   'idle' | 'success' | 'error'
@@ -42,7 +43,7 @@ export async function subscribeNewsletter(
 
   // ── Notificación al admin por cada nuevo suscriptor ───────────────────────
   const { error } = await resend().emails.send({
-    from:    `Nexxo Newsletter <${FROM}>`,
+    from:    `Alexander Moreno · Newsletter <${FROM}>`,
     to:      TO,
     subject: `Nuevo suscriptor al newsletter — ${email}`,
     html: `
@@ -50,7 +51,7 @@ export async function subscribeNewsletter(
         <h2 style="margin:0 0 16px;font-size:20px">Nuevo suscriptor</h2>
         <p style="margin:0;font-size:16px">
           <a href="mailto:${email}" style="color:#5B3DF5">${email}</a>
-          se suscribió al newsletter de Nexxo.
+          se suscribió al newsletter de Alexander Moreno.
         </p>
         <p style="margin:16px 0 0;color:#999;font-size:12px">
           Cuando configures tu lista en Resend Audiences, agrega el Audience ID

@@ -3,6 +3,10 @@ import { SITE_URL } from '@/lib/constants'
 
 export { SITE_URL }
 
+/** Stable JSON-LD ids, so every page points at the same two entities. */
+export const PERSON_ID = `${SITE_URL}/#person`
+export const STUDIO_ID = `${SITE_URL}/#studio`
+
 /**
  * Soft-launch switch. While `NEXT_PUBLIC_NOINDEX=1` the site is reachable on its
  * real domain but asks every crawler to stay away, on three independent layers:

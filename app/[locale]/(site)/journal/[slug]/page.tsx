@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from '@/sanity/lib/post-data'
 import { COVER_GRADIENT } from '@/types/post'
-import { buildAlternates, absoluteUrl, SITE_URL } from '@/lib/seo'
+import { buildAlternates, absoluteUrl, PERSON_ID } from '@/lib/seo'
 import { NexxoPortableText } from '@/components/portable-text'
 import { YouTubeEmbed } from '@/components/ui/YouTubeEmbed'
-import { SOCIAL_INSTAGRAM, SOCIAL_YOUTUBE, SOCIAL_LINKEDIN } from '@/lib/constants'
+import { SOCIAL_INSTAGRAM, SOCIAL_YOUTUBE, SOCIAL_LINKEDIN, SITE_NAME } from '@/lib/constants'
 import { NewsletterForm } from '../NewsletterForm'
 import { PostShareBar } from '../PostShareBar'
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title:       `${post.title} — Journal`,
     description: post.excerpt,
     alternates:  buildAlternates(locale, `/journal/${slug}`),
-    authors:     [{ name: post.author.name, url: absoluteUrl(locale, '/nosotros') }],
+    authors:     [{ name: post.author.name, url: absoluteUrl(locale, '/sobre-mi') }],
     keywords:    post.tags?.length ? post.tags : undefined,
     category:    post.category,
     openGraph: {
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description:   post.excerpt,
       type:          'article',
       url:           absoluteUrl(locale, `/journal/${slug}`),
-      siteName:      'Nexxo',
+      siteName:      SITE_NAME,
       locale,
       publishedTime: post.publishedAt,
       modifiedTime:  post.publishedAt,
@@ -124,14 +124,9 @@ export default async function PostPage({ params }: Props) {
       '@type':   'Person',
       name:      post.author.name,
       jobTitle:  post.author.role,
-      url:       absoluteUrl(locale, '/nosotros'),
+      url:       absoluteUrl(locale, '/sobre-mi'),
     },
-    publisher: {
-      '@type': 'Organization',
-      name:    'Nexxo',
-      url:     SITE_URL,
-      logo:    { '@type': 'ImageObject', url: `${SITE_URL}/icon.svg` },
-    },
+    publisher: { '@id': PERSON_ID },
     // Answer engines quote the lead: naming it explicitly keeps them from
     // stitching a summary out of navigation chrome.
     speakable: {
@@ -165,7 +160,7 @@ export default async function PostPage({ params }: Props) {
 
         {/* ══ TOPHEAD ═══════════════════════════════════════════════════════ */}
         <section className="gutter-x pt-32 md:pt-44 pb-12 md:pb-16">
-          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent mb-6">
+          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent-soft mb-6">
             {post.category}
           </p>
           <h1
@@ -188,7 +183,7 @@ export default async function PostPage({ params }: Props) {
         <section className="gutter-x pb-14 md:pb-20">
           {post.youtubeId ? (
             <>
-              <div className="relative rounded-[2rem] overflow-hidden aspect-[16/9] bg-line">
+              <div className="relative rounded-pieza overflow-hidden aspect-[16/9] bg-line">
                 {/* The video's own frame, not the post cover: covers are 3:4
                     and designed for the journal grid, the player is 16:9. */}
                 <YouTubeEmbed id={post.youtubeId} title={post.title} />
@@ -197,14 +192,14 @@ export default async function PostPage({ params }: Props) {
                 href={`https://www.youtube.com/watch?v=${post.youtubeId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent transition-colors duration-200"
+                className="inline-flex items-center gap-2 mt-5 font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent-soft transition-colors duration-200"
               >
                 Ver en YouTube <span aria-hidden>→</span>
               </a>
             </>
           ) : (
             <div
-              className="rounded-[2rem] overflow-hidden aspect-[16/9]"
+              className="rounded-pieza overflow-hidden aspect-[16/9]"
               style={{ background: COVER_GRADIENT[post.category] }}
             >
               {post.cover && (
@@ -277,7 +272,7 @@ export default async function PostPage({ params }: Props) {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/60 hover:text-accent transition-colors duration-200"
+                      className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/60 hover:text-accent-soft transition-colors duration-200"
                     >
                       {label}
                     </a>
@@ -298,7 +293,7 @@ export default async function PostPage({ params }: Props) {
               </p>
               <Link
                 href="/journal"
-                className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/60 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper/60 hover:text-accent-soft transition-colors duration-200"
               >
                 Ver todo →
               </Link>
@@ -312,7 +307,7 @@ export default async function PostPage({ params }: Props) {
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
                 >
                   <div
-                    className="rounded-[1.25rem] overflow-hidden aspect-[16/9] mb-4"
+                    className="rounded-pieza overflow-hidden aspect-[16/9] mb-4"
                     style={{ background: COVER_GRADIENT[rel.category] }}
                   >
                     {rel.cover && (
@@ -320,11 +315,11 @@ export default async function PostPage({ params }: Props) {
                       <img src={rel.cover} alt={rel.title} className="w-full h-full object-cover" loading="lazy" draggable={false} />
                     )}
                   </div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent mb-2">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent-soft mb-2">
                     {rel.category}
                   </p>
                   <h3
-                    className="font-display font-semibold text-paper leading-tight tracking-[-0.03em] group-hover:text-accent transition-colors duration-200 mb-2"
+                    className="font-display font-semibold text-paper leading-tight tracking-[-0.03em] group-hover:text-accent-soft transition-colors duration-200 mb-2"
                     style={{ fontSize: 'clamp(1rem, 1.6vw, 1.3rem)' }}
                   >
                     {rel.title}

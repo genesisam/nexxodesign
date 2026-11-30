@@ -5,7 +5,7 @@ import {
   type VideoDetail, type TranscriptSource,
 } from '@/lib/youtube'
 import { writeArticle, toPortableText, slugify, captureSuggestions, readingMinutes } from '@/lib/article-writer'
-import { SITE_URL } from '@/lib/constants'
+import { SITE_URL, SITE_NAME, SITE_ROLE } from '@/lib/constants'
 
 export const runtime     = 'nodejs'
 export const dynamic     = 'force-dynamic'
@@ -99,7 +99,7 @@ async function notify(subject: string, lines: string[]) {
       method:  'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL ?? 'Nexxo <info@nexxodesign.com>',
+        from: process.env.RESEND_FROM_EMAIL ?? 'Alexander Moreno <noreply@alexdesain.com>',
         to, subject,
         text: lines.join('\n'),
       }),
@@ -280,7 +280,7 @@ export async function GET(request: Request) {
             featured:    false,
             readingTime: readingMinutes(article),
             youtubeId:   target.id,
-            author:      { name: 'Alexander Moreno', role: 'Senior UI/UX Designer · Fundador de Nexxo' },
+            author:      { name: SITE_NAME, role: SITE_ROLE },
             body:        toPortableText(article),
             // No coverImage, on purpose. Journal covers are designed 3:4 images
             // in one visual style; a YouTube thumbnail is 16:9 and made for

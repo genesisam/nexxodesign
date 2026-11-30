@@ -25,6 +25,14 @@ export function middleware(request: NextRequest) {
     return NR.redirect(url, 301)
   }
 
+  // The about page moved when the site became a personal portfolio: /nosotros
+  // spoke for a team that does not exist.
+  if (pathname === '/nosotros' || pathname.startsWith('/nosotros/')) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.replace(/^\/nosotros/, '/sobre-mi')
+    return NR.redirect(url, 301)
+  }
+
   const response = handleI18n(request)
 
   // Kept so the root layout still has a locale to put on <html lang>.
@@ -50,7 +58,11 @@ export function middleware(request: NextRequest) {
       // product page that actually has a checkout.
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.lemonsqueezy.com",
       "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
-      "font-src 'self' https://api.fontshare.com https://fonts.gstatic.com",
+      // Fontshare sirve la hoja desde api. y los archivos desde cdn. Faltaba
+      // el segundo, de modo que la hoja se cargaba, pedía los .woff2 y la
+      // política los bloqueaba: Clash Display y General Sans daban error en
+      // producción y todos los titulares del sitio caían al tipo del sistema.
+      "font-src 'self' https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://cdn.sanity.io https://i.ytimg.com https://assets.lemonsqueezy.com",
       "media-src 'self' https://cdn.sanity.io blob:",
       "worker-src blob:",
@@ -69,5 +81,7 @@ export const config = {
   // to /_vercel/insights/view and /_vercel/speed-insights/vitals. Those carry no
   // file extension, so the trailing `.*\..*` rule does not catch them, and
   // next-intl would try to localise the path and redirect the beacon away.
-  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|.*\\..*).*)'],
+  // `links` is the static link-in-bio page in public/links (see the rewrite in
+  // next.config.ts); it must not be localised either.
+  matcher: ['/((?!_next/static|_next/image|_vercel|favicon.ico|studio|api|links$|.*\\..*).*)'],
 }

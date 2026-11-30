@@ -5,7 +5,7 @@ import { ProjectEstimator, type EstimateValue } from '@/components/contact/Proje
 import { ContactForm, ContactChannels } from './ContactForm'
 
 // The estimator prices a web build — pages, CMS, redesign — which undersells
-// what Nexxo actually sells: design plus automation plus the full funnel.
+// what this site offers: design, development and automation together.
 // Hidden rather than deleted, so the flag flips back once it is reframed.
 // The form keeps working without it: `estimateSummary` is optional.
 const SHOW_ESTIMATOR = false

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { aRgb, legibleSobre } from '@/lib/color'
 
 export type Muestra = {
@@ -26,6 +27,9 @@ export type Muestra = {
  */
 export function PaletteGrid({ colors }: { colors: Muestra[] }) {
   const [abierta, setAbierta] = useState<Muestra | null>(null)
+  // La hoja se dibuja en el `body`, y el `body` no existe en el servidor.
+  const [montado, setMontado] = useState(false)
+  useEffect(() => setMontado(true), [])
 
   // Mientras la hoja está arriba, la página de debajo no se mueve.
   useEffect(() => {
@@ -57,19 +61,26 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
         }
       `}</style>
 
-      <dl className={`grid grid-cols-2 gap-2 md:gap-3 ${columnas}`}>
+      {/* Una lista y no un <dl>.
+          Cada muestra es un <button> (abre la nota en táctil y por teclado), y
+          dentro de un <dl> solo caben <dt>, <dd> y <div>: un <button> suelto
+          ahí invalida la lista entera, y <dt>/<dd>/<p> dentro de un <button>
+          tampoco son válidos — un botón solo admite contenido de frase.
+          El par nombre/valor no se pierde: lo lleva el `aria-label` del botón,
+          que es además lo único que anuncia un lector de pantalla al llegar. */}
+      <ul role="list" className={`grid grid-cols-2 gap-2 md:gap-3 ${columnas}`}>
         {colors.map((c, i) => {
           const tinta = legibleSobre(c.hex)
           return (
+            <li key={c._key} className="contents">
             <button
-              key={c._key}
               type="button"
               // En escritorio la nota ya se ve al pasar por encima, así que
               // la hoja es cosa del táctil; el botón se queda igualmente por
               // teclado.
               onClick={() => c.note && setAbierta(c)}
               aria-label={c.note ? `${c.name}, ${c.hex}. Ver la nota` : `${c.name}, ${c.hex}`}
-              className="revelado group relative overflow-hidden rounded-[1.25rem] border border-paper/10
+              className="revelado group relative overflow-hidden rounded-pieza border border-paper/10
                          flex flex-col justify-end p-5 md:p-6 text-left
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper/60"
               style={{
@@ -95,35 +106,45 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
                   draggable={false}
                 />
               )}
-              <dt className="relative font-mono text-[12px] md:text-[14px] uppercase tracking-[0.16em]"
-                  style={{ color: tinta }}>
+              <span className="relative block font-mono text-[12px] md:text-[14px] uppercase tracking-[0.16em]"
+                    style={{ color: tinta }}>
                 {c.name}
-              </dt>
-              <dd className="relative font-mono text-[12px] md:text-[14px] tracking-[0.1em] mt-2 space-y-0.5"
-                  style={{ color: tinta, opacity: 0.72 }}>
+              </span>
+              <span className="relative block font-mono text-[12px] md:text-[14px] tracking-[0.1em] mt-2 space-y-0.5"
+                    style={{ color: tinta, opacity: 0.72 }}>
                 <span className="block">{c.hex.toUpperCase()}</span>
                 <span className="block">RGB {aRgb(c.hex).join(' ')}</span>
-              </dd>
+              </span>
 
               {/* La nota, solo de md para arriba y solo al pasar por encima.
                   `absolute` para que no empuje el cuadrado. */}
               {c.note && (
-                <p
+                <span
                   className="hidden md:block absolute inset-x-6 bottom-6 font-sans text-[13px] leading-snug
                              text-pretty opacity-0 translate-y-1 transition-all duration-300
                              group-hover:opacity-90 group-hover:translate-y-0"
                   style={{ color: tinta }}
                 >
                   {c.note}
-                </p>
+                </span>
               )}
             </button>
+            </li>
           )
         })}
-      </dl>
+      </ul>
 
-      {/* ── La hoja ─────────────────────────────────────────────────────── */}
-      {abierta && (
+      {/*
+        * ── La hoja ───────────────────────────────────────────────────────
+        *
+        * Va al `body` y no donde está escrita. La lámina vive dentro de una
+        * sección con `z-10`, y eso es un contexto de apilado: el `z-[80]` de
+        * la hoja solo competía con sus hermanas dentro de esa sección, de
+        * modo que el menú de capítulos —`z-40`, pero fijo y colgando de la
+        * raíz— le pasaba por encima. Fuera de la sección, el 80 cuenta
+        * contra el 40 de verdad.
+        */}
+      {montado && abierta && createPortal(
         <div
           className="fixed inset-0 z-[80] flex items-end md:items-center md:justify-center"
           onMouseDown={e => { if (e.target === e.currentTarget) setAbierta(null) }}
@@ -133,7 +154,7 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
             role="dialog"
             aria-modal="true"
             aria-label={abierta.name}
-            className="relative w-full md:max-w-md rounded-t-[1.75rem] md:rounded-[1.75rem]
+            className="relative w-full md:max-w-md rounded-t-pieza md:rounded-pieza
                        overflow-hidden animate-[hoja-sube_.32s_cubic-bezier(.2,.7,.3,1)]"
             style={{ background: abierta.hex }}
           >
@@ -146,7 +167,26 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
             <span aria-hidden className="relative mx-auto mt-3 mb-1 block h-1 w-10 rounded-full"
                   style={{ background: legibleSobre(abierta.hex), opacity: 0.35 }} />
 
-            <div className="relative p-7 pt-4">
+            {/* Cerrar, arriba a la derecha. Estaba abajo, de botón ancho, y
+                eso obligaba a bajar la vista hasta el final de la nota para
+                salir de una hoja que ya se había leído. El área táctil son
+                44 píxeles aunque el aspa dibuje 16: es el mínimo con el que
+                se acierta con el pulgar. */}
+            <button
+              type="button"
+              onClick={() => setAbierta(null)}
+              aria-label="Cerrar"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center
+                         rounded-full focus-visible:outline-none focus-visible:ring-2"
+              style={{ color: legibleSobre(abierta.hex) }}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden focusable="false">
+                <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.6"
+                      strokeLinecap="round" fill="none" />
+              </svg>
+            </button>
+
+            <div className="relative p-7 pt-4 pr-16">
               <p className="font-mono text-[12px] uppercase tracking-[0.16em]"
                  style={{ color: legibleSobre(abierta.hex) }}>
                 {abierta.name}
@@ -162,21 +202,10 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
                   {abierta.note}
                 </p>
               )}
-              <button
-                type="button"
-                onClick={() => setAbierta(null)}
-                className="mt-7 w-full rounded-full py-3 font-mono text-[12px] uppercase tracking-[0.2em]"
-                style={{
-                  color: legibleSobre(abierta.hex),
-                  border: `1px solid ${legibleSobre(abierta.hex)}`,
-                  opacity: 0.8,
-                }}
-              >
-                Cerrar
-              </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
