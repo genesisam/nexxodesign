@@ -27,7 +27,7 @@ export type DraftArticle = {
 /** A 26-minute video is ~25k characters of speech; this leaves headroom. */
 const TRANSCRIPT_LIMIT = 45_000
 
-const SYSTEM = `Escribes para el journal de Nexxo, un estudio de diseño de producto colombiano. Alexander Moreno firma los artículos.
+const SYSTEM = `Escribes para el journal de Alexander Moreno, diseñador digital y creative technologist colombiano. Él firma los artículos, en primera persona del singular.
 
 VOZ DEL JOURNAL
 - Frases cortas y afirmaciones directas. Nada de "en el mundo actual" ni "hoy en día".

@@ -12,7 +12,7 @@ import { NextResponse } from 'next/server'
  * How a component uses it:
  *
  *   // inside the component, e.g. isProEnabled()
- *   const res = await fetch('https://nexxodesign.com/api/license/validate', {
+ *   const res = await fetch('https://alexdesain.com/api/license/validate', {
  *     method:  'POST',
  *     headers: { 'Content-Type': 'application/json' },
  *     body:    JSON.stringify({ licenseKey, instanceName: 'mi-proyecto' }),

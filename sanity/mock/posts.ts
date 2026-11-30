@@ -7,7 +7,7 @@ import type { Post } from '@/types/post'
 
 const AUTHOR = {
   name:   'Alexander Moreno',
-  role:   'Senior UI/UX Designer · Fundador de Nexxo',
+  role:   'Digital Designer & Creative Technologist',
   avatar: null,
 }
 

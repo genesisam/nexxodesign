@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime     = 'edge'
-export const alt         = 'Nexxo — Diseño de producto y web premium'
+export const alt         = 'Alexander Moreno — Digital Designer & Creative Technologist'
 export const size        = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -20,7 +20,7 @@ export default async function Image() {
           fontFamily:      'system-ui, -apple-system, sans-serif',
         }}
       >
-        {/* Top: logo */}
+        {/* Top: name */}
         <div
           style={{
             fontSize:      28,
@@ -29,23 +29,23 @@ export default async function Image() {
             letterSpacing: '-0.03em',
           }}
         >
-          NEXXO
+          ALEXANDER MORENO
         </div>
 
         {/* Middle: headline */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div
             style={{
-              fontSize:      72,
+              fontSize:      64,
               fontWeight:    700,
               color:         '#EFEBE3',
               lineHeight:    0.92,
               letterSpacing: '-0.04em',
-              maxWidth:      800,
+              maxWidth:      900,
             }}
           >
-            Diseño de producto y web{' '}
-            <span style={{ color: '#5B3DF5' }}>premium.</span>
+            Diseño, construyo y automatizo productos{' '}
+            <span style={{ color: '#7C64F7' }}>digitales.</span>
           </div>
           <div
             style={{
@@ -53,11 +53,11 @@ export default async function Image() {
               color:       '#8B8B85',
               fontWeight:  400,
               marginTop:   8,
-              maxWidth:    560,
+              maxWidth:    760,
               lineHeight:  1.5,
             }}
           >
-            SaaS · Fintech · IA — Bogotá, Colombia
+            {'Digital Designer & Creative Technologist — Bogotá, Colombia'}
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default async function Image() {
               fontWeight:    500,
             }}
           >
-            nexxodesign.com
+            alexdesain.com
           </div>
         </div>
       </div>

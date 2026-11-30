@@ -32,7 +32,7 @@ const FALLBACK: Project[] = [
     year: 2025,
     metric: '−47% tiempo de respuesta',
     services: ['Product Design', 'Dashboard UI', 'Mobile'],
-    coverUrl: '/images/projects/solivus/cover.png',
+    coverUrl: '/images/projects/solivus/cover.webp',
   },
   {
     _id: 'p1',
@@ -64,7 +64,7 @@ async function getProjects(): Promise<Project[]> {
   return FALLBACK
 }
 
-export async function NosotrosProjects() {
+export async function SobreMiProjects() {
   const projects = await getProjects()
   const [featured, second] = projects
 

@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title:       'Journal',
-    description: 'Ideas sobre diseño de producto, IA aplicada y SaaS. Cada artículo tiene que ganarse su lugar.',
+    description: 'Ideas de Alexander Moreno sobre diseño de producto, IA aplicada y SaaS. Cada artículo tiene que ganarse su lugar.',
     alternates:  buildAlternates(locale, '/journal'),
     openGraph: {
-      title:       'Journal — Nexxo',
+      title:       'Journal — Alexander Moreno',
       description: 'Ideas sobre diseño de producto, IA aplicada y SaaS.',
       type:        'website',
     },
@@ -37,7 +37,7 @@ export default async function JournalPage() {
       {/* ══ TOPHEAD ═══════════════════════════════════════════════════════════ */}
       <section className="gutter-x pt-32 md:pt-44 pb-16 md:pb-20 border-b border-paper/10">
         <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-paper/65 mb-6">
-          Journal · Nexxo
+          Journal · Alexander Moreno
         </p>
         <h1
           className="font-display font-semibold text-paper leading-[0.88] tracking-[-0.04em] mb-7 text-portada"
@@ -48,7 +48,7 @@ export default async function JournalPage() {
         <p
           className="font-sans text-paper/70 leading-relaxed max-w-[48ch] text-cuerpo-sm"
         >
-          Lo que aprendemos en proyectos reales. Sin relleno de contenido, sin posts de LinkedIn
+          Lo que aprendo en proyectos reales. Sin relleno, sin posts de LinkedIn
           disfrazados de insight.
         </p>
       </section>
@@ -79,11 +79,11 @@ export default async function JournalPage() {
 
             {/* Content */}
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent mb-4">
+              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent-soft mb-4">
                 {featured.category} · Destacado
               </p>
               <h2
-                className="font-display font-semibold text-paper leading-[0.92] tracking-[-0.04em] mb-5 group-hover:text-accent transition-colors duration-300"
+                className="font-display font-semibold text-paper leading-[0.92] tracking-[-0.04em] mb-5 group-hover:text-accent-soft transition-colors duration-300"
                 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 3.2rem)' }}
               >
                 {featured.title}

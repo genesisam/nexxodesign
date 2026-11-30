@@ -10,7 +10,7 @@ import type {
   MediaBlock, SplitShowBlock, QuoteBlock, FeedbackBlock, SplitItem,
   PaletteBlock, TypographyBlock, StatementBlock, LogoBlock, EscenarioBlock,
 } from '@/types/project'
-import { absoluteUrl, SITE_URL } from '@/lib/seo'
+import { absoluteUrl, localizedPath, PERSON_ID } from '@/lib/seo'
 import { getProjectBySlug } from '@/sanity/lib/project-data'
 import { NexxoPortableText } from '@/components/portable-text'
 import { ProjectMotion } from '@/components/project/ProjectMotion'
@@ -29,8 +29,8 @@ import { chapterId } from '@/lib/chapters'
 // ─── SEO meta — ES ───────────────────────────────────────────────────────────
 
 /**
- * El `title` va sin « | Nexxo »: la plantilla de `app/layout.tsx` lo añade.
- * Ponerlo aquí también dejaba el título del navegador en «… | Nexxo | Nexxo».
+ * El `title` va sin el nombre del sitio: la plantilla de `app/layout.tsx` lo añade.
+ * Ponerlo aquí también lo duplicaba en el título del navegador.
  */
 export const SEO_META: Record<string, { title: string; description: string }> = {
   'solivus': {
@@ -1474,12 +1474,8 @@ export async function ProjectView({
     // `year` is optional in the Sanity schema — guard it, or a project saved
     // without one throws and takes down the whole case study page.
     ...(project.year != null && { dateCreated: project.year.toString() }),
-    keywords:      [project.vertical, 'automatización IA', 'diseño de producto', 'UX/UI', 'Nexxo'].join(', '),
-    creator: {
-      '@type': 'Organization',
-      name:    'Nexxo',
-      url:     SITE_URL,
-    },
+    keywords:      [project.vertical, 'diseño de producto', 'UX/UI', 'Alexander Moreno'].join(', '),
+    creator:       { '@id': PERSON_ID },
     ...(metrics && metrics.length > 0 && {
       comment: metrics.map(m => `${m.label}: ${m.value}`).join(' · '),
     }),
@@ -1518,9 +1514,9 @@ export async function ProjectView({
             noise there. */}
         <nav aria-label="Breadcrumb" className="absolute top-[5.5rem] gutter-l">
           <ol className="flex items-center gap-2 font-mono text-[12px] md:text-[14px] uppercase tracking-[0.2em] text-paper/55">
-            <li><Link href={`/${locale}`} className="hover:text-paper/60 transition-colors">Inicio</Link></li>
+            <li><Link href={localizedPath(locale)} className="hover:text-paper/60 transition-colors">Inicio</Link></li>
             <li aria-hidden className="text-paper/15">›</li>
-            <li><Link href={`/${locale}/proyectos`} className="hover:text-paper/60 transition-colors">{t('volver').replace('← Volver a ', '')}</Link></li>
+            <li><Link href={localizedPath(locale, '/proyectos')} className="hover:text-paper/60 transition-colors">{t('volver').replace('← Volver a ', '')}</Link></li>
             <li aria-hidden className="text-paper/15">›</li>
             <li className="text-paper/70">{project.title}</li>
           </ol>

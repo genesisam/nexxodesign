@@ -2,10 +2,11 @@
 
 import { Resend } from 'resend'
 import { resend } from '@/lib/resend'
+import { CONTACT_EMAIL } from '@/lib/constants'
 
 
-const FROM  = process.env.RESEND_FROM_EMAIL ?? 'noreply@nexxodesign.com'
-const TO    = process.env.RESEND_TO_EMAIL   ?? 'info@nexxodesign.com'
+const FROM  = process.env.RESEND_FROM_EMAIL ?? 'noreply@alexdesain.com'
+const TO    = process.env.RESEND_TO_EMAIL   ?? CONTACT_EMAIL
 
 export type ContactState = {
   status: 'idle' | 'success' | 'error'
@@ -49,7 +50,7 @@ export async function submitContact(
 
   // ── Send email via Resend ─────────────────────────────────────────────────
   const { error } = await resend().emails.send({
-    from:    `Nexxo Contact <${FROM}>`,
+    from:    `Alexander Moreno · Contacto <${FROM}>`,
     to:      TO,
     replyTo: email,
     subject: `Nuevo contacto — ${name}`,

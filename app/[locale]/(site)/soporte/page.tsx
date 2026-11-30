@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title:       'Soporte',
-    description: 'Centro de soporte de Nexxo Design. Encuentra respuestas a preguntas frecuentes o contáctanos directamente.',
+    description: 'Soporte para clientes y compradores de la tienda. Respuestas a preguntas frecuentes y contacto directo con Alexander Moreno.',
     alternates:  buildAlternates(locale, '/soporte'),
   }
 }
@@ -17,27 +17,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const FAQS = [
   {
     q: '¿Cuánto tiempo tarda un proyecto típico?',
-    a: 'Depende del alcance. Un proyecto de diseño de producto (SaaS/app) suele tomar entre 6 y 12 semanas. Un sitio web de agencia o startup entre 3 y 6 semanas. En la llamada inicial definimos un cronograma concreto.',
+    a: 'Depende del alcance. Un proyecto de diseño de producto (SaaS/app) suele tomar entre 6 y 12 semanas. Un sitio web, entre 3 y 6 semanas. En la llamada inicial definimos un cronograma concreto.',
   },
   {
-    q: '¿Con qué tipo de clientes trabajan?',
-    a: 'Trabajamos principalmente con startups de SaaS, fintech e IA en etapa seed a Serie B, y con fundadores que valoran el diseño como ventaja competitiva. También tomamos proyectos de branding y web para empresas establecidas.',
+    q: '¿Con qué tipo de clientes trabajas?',
+    a: 'Sobre todo con startups de SaaS, fintech e IA y con fundadores que ven el diseño como una ventaja competitiva. También con marcas y empresas establecidas que necesitan producto, web o e-commerce, y con estudios que buscan un colaborador.',
   },
   {
     q: '¿Cómo es el proceso de trabajo?',
-    a: 'Comenzamos con una llamada de descubrimiento, definimos alcance y entregables, luego pasamos por fases de research → diseño → revisión → entrega. Comunicación directa por WhatsApp o Notion, sin intermediarios.',
+    a: 'Empezamos con una llamada para entender el proyecto, definimos alcance y entregables, y después pasamos por research → diseño → revisión → entrega. Hablas directamente conmigo, por WhatsApp o Notion, sin intermediarios.',
   },
   {
-    q: '¿Entregan el código o solo el diseño?',
-    a: 'Podemos entregar solo diseño (Figma) o diseño + desarrollo frontend (Next.js). Lo definimos según las necesidades del proyecto.',
+    q: '¿Entregas el código o solo el diseño?',
+    a: 'Puedo entregar solo el diseño (Figma) o diseño y desarrollo (Next.js, Framer o Shopify). Lo definimos según lo que necesite el proyecto.',
   },
   {
-    q: '¿Cuáles son sus tarifas?',
-    a: 'Trabajamos por proyecto, no por hora. El presupuesto depende del alcance. Agenda una llamada o usa el formulario de cotización para recibir una propuesta personalizada.',
+    q: '¿Cuáles son tus tarifas?',
+    a: 'Trabajo por proyecto, no por hora. El presupuesto depende del alcance. Agenda una llamada o escríbeme desde el formulario de contacto y te envío una propuesta.',
   },
   {
-    q: '¿Tienen garantía de satisfacción?',
-    a: 'Sí. Incluimos rondas de revisión definidas en el contrato y no cerramos un proyecto hasta que estés conforme con el resultado.',
+    q: '¿Cómo funcionan las revisiones?',
+    a: 'Las rondas de revisión quedan definidas en la propuesta, y cada una tiene un objetivo claro. Así sabes desde el principio qué incluye el proyecto y cuándo se da por cerrado.',
   },
 ]
 
@@ -47,13 +47,13 @@ export default function SoportePage() {
 
       <Link
         href="/"
-        className="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent transition-colors duration-200 inline-flex items-center gap-2 mb-12 md:mb-16"
+        className="font-mono text-[9px] uppercase tracking-[0.22em] text-paper/60 hover:text-accent-soft transition-colors duration-200 inline-flex items-center gap-2 mb-12 md:mb-16"
       >
         ← Volver al inicio
       </Link>
 
       <div className="max-w-[80ch]">
-        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-accent mb-6">
+        <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-accent-soft mb-6">
           Ayuda
         </p>
         <h1
@@ -63,8 +63,8 @@ export default function SoportePage() {
           Soporte
         </h1>
         <p className="font-sans text-paper/70 text-base leading-relaxed mb-16 max-w-[52ch]">
-          Encuentra respuestas a las preguntas más frecuentes o contáctanos directamente.
-          Respondemos en menos de 24 horas hábiles.
+          Encuentra respuestas a las preguntas más frecuentes o escríbeme directamente.
+          Respondo en menos de 24 horas hábiles.
         </p>
 
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
@@ -126,7 +126,7 @@ export default function SoportePage() {
                   {label}
                 </p>
                 <p className="font-sans text-paper/65 text-[12px] mb-5">{desc}</p>
-                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent group-hover:text-paper transition-colors duration-200">
+                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent-soft group-hover:text-paper transition-colors duration-200">
                   {cta} →
                 </p>
               </a>

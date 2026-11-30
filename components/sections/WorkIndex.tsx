@@ -158,7 +158,7 @@ export function WorkIndex({ projects = [] }: { projects?: Project[] }) {
   if (!rows.length) {
     return (
       <main className="min-h-screen bg-ink pt-40 gutter-x">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-smoke/55">{t('empty')}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-smoke/70">{t('empty')}</p>
       </main>
     )
   }
@@ -168,16 +168,17 @@ export function WorkIndex({ projects = [] }: { projects?: Project[] }) {
   return (
     <main className="bg-ink text-paper">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="wl-hero gutter-x pt-32 md:pt-40 pb-16 md:pb-24">
+      {/* El relleno inferior es el de la marca nueva (pb-8/pb-10, más ceñido);
+          el cuerpo del título viene de la escala común, `text-portada`, que es
+          justamente lo que el refactor de tipografía vino a centralizar — así
+          que el `fontSize` suelto que había aquí se va. */}
+      <section className="wl-hero gutter-x pt-32 md:pt-40 pb-8 md:pb-10">
         <h1 className="font-display font-medium leading-[0.92] tracking-[-0.055em] text-paper text-portada">
           {t('hero.title')}
         </h1>
-        <div className="mt-6 grid grid-cols-12 md:mt-8">
-          <p className="col-span-12 max-w-[34ch] font-body text-[clamp(1rem,1.35vw,1.4rem)] leading-snug text-smoke
-                        md:col-span-5 md:col-start-6">
-            {t('hero.lead')}
-          </p>
-        </div>
+        <p className="mt-5 max-w-[52ch] font-body text-[clamp(1rem,1.35vw,1.4rem)] leading-snug text-smoke md:mt-6">
+          {t('hero.lead')}
+        </p>
       </section>
 
       {/* ── Index ────────────────────────────────────────────────────────── */}

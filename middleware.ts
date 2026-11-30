@@ -25,6 +25,14 @@ export function middleware(request: NextRequest) {
     return NR.redirect(url, 301)
   }
 
+  // The about page moved when the site became a personal portfolio: /nosotros
+  // spoke for a team that does not exist.
+  if (pathname === '/nosotros' || pathname.startsWith('/nosotros/')) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.replace(/^\/nosotros/, '/sobre-mi')
+    return NR.redirect(url, 301)
+  }
+
   const response = handleI18n(request)
 
   // Kept so the root layout still has a locale to put on <html lang>.

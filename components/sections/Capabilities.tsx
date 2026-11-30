@@ -8,29 +8,9 @@ type CapabilityItem = {
   label:        string
   outcome:      string
   deliverables: string[]
-  image:        string
-  imageHint:    string
 }
 
-const NUMBERS = ['01', '02', '03', '04']
-
-/**
- * Artwork for a service. Nothing sits on top of it — the numeral that used to
- * be ghosted into the corner fought the render underneath, and the row already
- * carries its number at the right edge.
- */
-function CapabilityArt({ src, hint }: { src: string; hint: string }) {
-  return (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
-      src={src}
-      alt={hint}
-      className="absolute inset-0 w-full h-full object-cover"
-      loading="lazy"
-      draggable={false}
-    />
-  )
-}
+const numberOf = (i: number) => String(i + 1).padStart(2, '0')
 
 /** Concrete deliverables — scannable for readers, extractable for answer engines. */
 function Deliverables({ items }: { items: string[] }) {
@@ -50,11 +30,11 @@ function Deliverables({ items }: { items: string[] }) {
 
 export function Capabilities() {
   const [active, setActive] = useState<number | null>(null)
-  const t = useTranslations('capabilities')
+  const t = useTranslations('sobreMi.capacidades')
   const items = t.raw('items') as CapabilityItem[]
 
   return (
-    <section aria-label="Lo que hacemos" className="border-t border-line">
+    <section aria-label={t('seccion')} className="border-t border-line">
 
       <ScrollReveal stagger className="gutter-x pt-20 md:pt-28 pb-10 md:pb-14">
         <span className="font-mono text-smoke text-[10px] uppercase tracking-[0.25em] block mb-4">
@@ -72,7 +52,7 @@ export function Capabilities() {
         <div onMouseLeave={() => setActive(null)}>
           {items.map((cap, i) => {
             const isActive = active === i
-            const num = NUMBERS[i]
+            const num = numberOf(i)
             return (
               <div
                 key={num}
@@ -107,16 +87,6 @@ export function Capabilities() {
                 >
                   {num}
                 </span>
-                <div
-                  aria-hidden
-                  className={`absolute right-[18%] top-1/2 -translate-y-1/2 w-[18%] pointer-events-none transition-opacity duration-500 ease-in-out ${
-                    isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                  }`}
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-line">
-                    <CapabilityArt src={cap.image} hint={cap.imageHint} />
-                  </div>
-                </div>
               </div>
             )
           })}
@@ -128,7 +98,7 @@ export function Capabilities() {
       <div className="lg:hidden gutter-x pt-2 pb-16">
         {items.map((cap, i) => {
           const isOpen = active === i
-          const num = NUMBERS[i]
+          const num = numberOf(i)
           return (
             <div key={num} className="border-t border-line">
               <button
@@ -138,7 +108,7 @@ export function Capabilities() {
               >
                 <span
                   className={`font-mono text-[10px] tracking-[0.18em] shrink-0 transition-colors duration-300 ${
-                    isOpen ? 'text-accent' : 'text-smoke/55'
+                    isOpen ? 'text-accent-soft' : 'text-smoke/70'
                   }`}
                 >
                   {num}
@@ -165,9 +135,6 @@ export function Capabilities() {
                 }`}
               >
                 <div className="pb-7 space-y-4">
-                  <div className="relative aspect-video bg-line overflow-hidden">
-                    <CapabilityArt src={cap.image} hint={cap.imageHint} />
-                  </div>
                   <p className="font-body text-smoke text-[15px] leading-relaxed">
                     {cap.outcome}
                   </p>

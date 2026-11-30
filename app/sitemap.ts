@@ -26,9 +26,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...localized('',            'monthly', 1.0),
     ...localized('/proyectos',  'weekly',  0.9),
-    ...localized('/nosotros',   'monthly', 0.8),
+    ...localized('/sobre-mi',   'monthly', 0.8),
+    ...localized('/exploraciones', 'monthly', 0.6),
     ...localized('/contact',    'monthly', 0.8),
     ...localized('/journal',    'weekly',  0.7),
+    // The 3D gallery declares its own title, description and canonical and is
+    // crawlable, but it was missing here — so the only way in was the nav.
+    ...localized('/galeria',    'monthly', 0.5),
     ...localized('/tienda',     'weekly',  0.8),
     ...productSlugs.flatMap(slug => localized(`/tienda/${slug}`,    'weekly',  0.7)),
     ...projectSlugs.flatMap(slug => localized(`/proyectos/${slug}`, 'monthly', 0.7)),
