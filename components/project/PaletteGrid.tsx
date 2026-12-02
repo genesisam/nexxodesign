@@ -116,12 +116,20 @@ export function PaletteGrid({ colors }: { colors: Muestra[] }) {
                 <span className="block">RGB {aRgb(c.hex).join(' ')}</span>
               </span>
 
-              {/* La nota, solo de md para arriba y solo al pasar por encima.
-                  `absolute` para que no empuje el cuadrado. */}
+              {/* La nota, solo de lg para arriba y solo al pasar por encima.
+                  `absolute` para que no empuje el cuadrado.
+                  Arriba y no abajo: abajo caía justo encima del nombre, el
+                  hex y el RGB, y las dos capas de texto se leían una sobre
+                  otra. Arriba no se tocan mientras la muestra mida 220 px o
+                  más, que es lo que mide desde lg; entre md y lg, con cuatro
+                  columnas, quedan unos 170 y no cabe ni una nota de dos
+                  líneas, así que ahí la nota se lee pulsando el color, en la
+                  hoja. El recorte a cuatro líneas es la red por si una nota
+                  crece. */}
               {c.note && (
                 <span
-                  className="hidden md:block absolute inset-x-6 bottom-6 font-sans text-[13px] leading-snug
-                             text-pretty opacity-0 translate-y-1 transition-all duration-300
+                  className="hidden lg:block absolute inset-x-6 top-6 font-sans text-[13px] leading-snug
+                             text-pretty line-clamp-4 opacity-0 -translate-y-1 transition-all duration-300
                              group-hover:opacity-90 group-hover:translate-y-0"
                   style={{ color: tinta }}
                 >
