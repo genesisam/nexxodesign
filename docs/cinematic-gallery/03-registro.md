@@ -757,3 +757,32 @@ acababa decidiendo el desempate, `_createdAt desc`: lo que salía no eran los
 dos casos elegidos sino los dos últimos creados. Ahora ordena por `order`,
 igual que el índice y el enlace al siguiente caso. Salen Solivus y Merxo, que
 son el 1 y el 2.
+
+## La paleta: la nota pisaba el nombre, y Mente y Solivus sin texturas
+
+**La nota tapaba el nombre, el hex y el RGB en los ocho casos.** Desde que la
+nota pasó a `absolute` para no estirar la muestra (#8), quedaba anclada abajo,
+justo donde viven el nombre y los valores, y al pasar por encima las dos capas
+de texto se leían una sobre otra. Ahora va arriba. Entre md y lg, con cuatro
+columnas, la muestra mide unos 170 px y no cabe ni una nota de dos líneas, así
+que ahí no aparece al pasar por encima: se lee pulsando el color, en la hoja.
+Medido en los ocho casos a 1024 px, el peor ancho donde se ve: entre 51 y 165
+px libres entre la nota y el nombre.
+
+**Mente y Solivus nunca tuvieron texturas.** Sus paletas se crearon el 18-19 de
+noviembre, después de las trece del resto, y el historial de los dos
+documentos lo confirma: ninguna revisión llevó `textura`. Se generaron catorce
+con GPT Image 2.6 (1:1, calidad alta) y se corrigieron con un desplazamiento
+aditivo hasta que el tono medio de cada una cae sobre el hex de su muestra; los
+blancos se dejaron en 240 de media para que el papel conserve el relieve.
+
+| Mente | Solivus |
+|---|---|
+| almohadilla de sello con tinta azul | carcasa de inversor con pintura en polvo |
+| cuero de carpeta de documentos | tubo corrugado de canalización |
+| papel cubierto de resaltador | máscara de soldadura de placa de circuito |
+| sombreado de lápiz de grafito | cinta aislante |
+| acero cepillado de caja fuerte | célula solar monocristalina |
+| canto de un taco de facturas | perfil de aluminio anodizado del marco |
+| | carril de montaje galvanizado |
+| | lámina trasera del módulo |
