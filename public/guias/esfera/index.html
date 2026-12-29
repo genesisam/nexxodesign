@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía esfera de energía</title>
+<meta name="description" content="Seis pasos y tres prompts para crear en Framer una web donde una esfera de luz sigue el mouse.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Haz una web que sigue el mouse">
+<meta property="og:description" content="Seis pasos y tres prompts listos para copiar.">
+<meta property="og:image" content="https://alexdesain.com/guias/esfera/poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+@font-face{font-family:Clash;src:url(/guias/esfera/clash.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#f7f7f2;--ink:#0b0b0c;--mid:#5b5b58;--neon:#c6ff3d;--pad:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Clash,Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hero{position:relative;background:#000;color:#fff;height:min(88svh,860px);min-height:540px;overflow:hidden;touch-action:pan-y;cursor:ns-resize}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.over{position:absolute;z-index:1;inset:auto var(--pad) clamp(24px,4vw,52px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 48px}
+h1{font-size:clamp(34px,4.2vw,60px);max-width:6.2em}
+.ctl{width:min(100%,320px);font-size:15px}
+.ctl label{display:block;margin-bottom:4px}
+.hero :focus-visible{outline-color:var(--neon)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+input::-moz-range-track{height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--neon);border:3px solid var(--ink)}
+input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--neon);border:3px solid var(--ink)}
+
+.need{padding:clamp(32px,5vw,64px) var(--pad);max-width:1240px;margin:auto;font-size:clamp(18px,2vw,22px);line-height:1.45}
+.need p{max-width:38em}
+mark{background:var(--neon);color:inherit;padding:0 .2em}
+main{max-width:1240px;margin:auto;padding:0 var(--pad) clamp(48px,7vw,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(28px,5vw,72px);border-top:3px solid var(--ink);padding:clamp(28px,4vw,52px) 0}
+.n{font:500 clamp(56px,8vw,104px)/.85 Clash,sans-serif;display:block;margin-bottom:18px}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+section p{max-width:36em}section p+p{margin-top:12px}
+.tip{color:var(--mid);font-size:15px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden;align-self:start}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--ink);padding:8px 8px 8px 18px;font:700 14px/1.3 "JetBrains Mono",monospace}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer;flex:none}
+button:hover{background:#333}
+button.ok{background:var(--neon);color:var(--ink)}
+pre{margin:0;padding:18px;font:500 14.5px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:break-word}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 18px}dl div+div{border-top:1px solid #d9d9d2}
+dt{color:var(--mid)}dd{margin:0;font-weight:600;text-align:right}
+footer{background:var(--ink);color:#fff}
+footer div{max-width:1240px;margin:auto;padding:clamp(40px,6vw,80px) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+footer h2{max-width:14em;margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:12px}
+footer a{display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--neon);color:var(--ink)}
+footer a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+footer :focus-visible{outline-color:#fff}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}.hero{height:78svh}h1{font-size:clamp(30px,8.6vw,44px);max-width:9em}.over{gap:12px;bottom:14px}.n{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <video id="vid" src="/guias/esfera/esfera.mp4" poster="/guias/esfera/poster.jpg" muted playsinline preload="auto" aria-label="Modelo de pelo platino con una esfera de luz azul flotando sobre la mano"></video>
+  <div class="over">
+    <h1>Haz una web que sigue el mouse</h1>
+    <div class="ctl"><label for="energia" id="hint">Mueve el mouse de abajo hacia arriba</label><input id="energia" type="range" min="0" max="100" value="35"></div>
+  </div>
+</header>
+
+<div class="need"><p>Son seis pasos, con los prompts listos para copiar. Necesitas <mark>Framer</mark> y una herramienta que cree imágenes y video con IA. Yo usé Higgsfield, que gasta créditos.</p></div>
+
+<main>
+<section>
+  <div><span class="n">1</span><h2>Abre Framer</h2></div>
+  <div><p>Crea un proyecto nuevo y vacío. A la derecha, abre la pestaña <b>Agent</b>.</p></div>
+</section>
+
+<section>
+  <div><span class="n">2</span><h2>Pega el prompt en el agente</h2><p>Este prompt crea el componente: un video que no se reproduce solo, sino que avanza con el cursor.</p></div>
+  <div class="box"><div class="bar"><span>Prompt del componente</span><button data-c="p1">Copiar</button></div><pre id="p1">Crea un componente de código llamado CursorScrubVideo.
+
+Muestra un video que no se reproduce solo: el cuadro visible depende de la posición del cursor.
+
+Propiedades (visibles en el panel de Framer):
+
+video: archivo mp4 o webm. Obligatorio.
+eje: vertical u horizontal. Por defecto, horizontal.
+invertir: sí o no. Por defecto, no.
+suavidad: de 0.02 a 1. Por defecto, 0.14.
+inicio: de 0 a 1. Por defecto, 0.35.
+ajuste: cubrir o contener. Por defecto, cubrir.
+
+Comportamiento:
+
+En vertical, abajo es el primer cuadro y arriba es el último.
+En horizontal, la izquierda es el primer cuadro y la derecha es el último.
+El movimiento es suave y sin saltos.
+El video va sin sonido y ocupa todo el componente.</pre></div>
+</section>
+
+<section>
+  <div><span class="n">3</span><h2>Crea la imagen</h2><p>Pídela en horizontal, 16:9. Puedes cambiar la modelo, el color o lo que flota en la mano.</p><p class="tip">Cada intento sale distinto. Elige una donde la mano y la esfera se vean completas.</p></div>
+  <div class="box"><div class="bar"><span>Prompt de la imagen</span><button data-c="p2">Copiar</button></div><pre id="p2">Fotografía cinematográfica horizontal 16:9. Modelo coreana adulta, centrada, de la cintura hacia arriba, mirando a cámara con calma e intensidad. Pelo rubio platino mojado, con borde de luz azul. Maquillaje de cromo líquido que cae desde los párpados. Cuello alto negro. Un brazo extendido hacia la cámara con la palma abierta hacia arriba. Sobre la palma flota una esfera de energía azul que gira, con núcleo blanco, espirales de luz y chispas. La esfera le ilumina la mano, la cara y el pelo. Fondo negro con humo azul y espacio vacío a los lados. Sin texto.</pre></div>
+</section>
+
+<section>
+  <div><span class="n">4</span><h2>Crea el video</h2><p>Usa tu imagen como primer cuadro y pide 4 segundos. El mío se hizo con <b>MiniMax H3</b> en 2K.</p><p class="tip">En el reel aparece Seedance 2.5 en pantalla. También crea video a partir de una imagen, pero el resultado puede cambiar.</p></div>
+  <div class="box"><div class="bar"><span>Prompt del video</span><button data-c="p3">Copiar</button></div><pre id="p3">Una sola toma, cámara fija, sin zoom ni cortes. La mujer no se mueve y mira a cámara. Su palma sube en línea recta desde el pecho hasta la altura de la barbilla, a velocidad constante y sin bajar. La esfera sube con la mano, crece y brilla cada vez más. La luz azul le sube por el cuello, los labios y los pómulos, y se refleja en el cromo. El pelo se levanta con el viento de la esfera. Movimiento lineal de principio a fin.</pre></div>
+</section>
+
+<section>
+  <div><span class="n">5</span><h2>Cambia el eje a vertical</h2><p>Pon el componente en la página a todo el ancho, sube tu video y deja estos ajustes.</p></div>
+  <div class="box"><div class="bar"><span style="padding:12px 0">Ajustes del componente</span></div><dl><div><dt>Eje</dt><dd>Vertical</dd></div><div><dt>Invertir</dt><dd>No</dd></div><div><dt>Suavidad</dt><dd>0,14</dd></div><div><dt>Inicio</dt><dd>0,35</dd></div><div><dt>Ajuste</dt><dd>Cubrir</dd></div></dl></div>
+</section>
+
+<section>
+  <div><span class="n">6</span><h2>Coloca el menú y las letras</h2></div>
+  <div><p>Pon el logo y el botón en la parte superior, y el título abajo a la izquierda. Deja libre el centro para que nada tape la cara ni la esfera.</p><p>Pulsa la vista previa y mueve el mouse de abajo hacia arriba. La esfera debe subir contigo.</p></div>
+</section>
+</main>
+
+<footer><div><h2>¿Te quedó? Muéstrame tu versión</h2><nav><a href="https://instagram.com/alex.morenop">Instagram</a><a href="https://www.youtube.com/@ALEXUI-UX">YouTube</a></nav></div></footer>
+
+<script>
+{
+  const vid = document.getElementById('vid'), hero = document.getElementById('hero'), range = document.getElementById('energia');
+  const touch = matchMedia('(hover: none)').matches;
+  if (touch) document.getElementById('hint').textContent = 'Desliza para subir la esfera';
+  let target = .35, now = .35, raf = 0;
+  const tick = () => {
+    raf = 0;
+    now += (target - now) * .16;
+    if (Math.abs(target - now) < .002) now = target;
+    const time = now * Math.max(0, vid.duration - .05);
+    if (vid.readyState && !vid.seeking && Math.abs(vid.currentTime - time) > .01) vid.currentTime = time;
+    if (now !== target || Math.abs(vid.currentTime - time) > .02) raf = requestAnimationFrame(tick);
+  };
+  const go = v => { target = Math.min(1, Math.max(0, v)); if (!raf && vid.duration) raf = requestAnimationFrame(tick); };
+  const start = () => go(target);
+  vid.addEventListener('loadeddata', start);
+  if (vid.readyState >= 2) start();
+  range.addEventListener('input', () => go(range.value / 100));
+  hero.addEventListener('pointermove', e => {
+    if (e.target === range) return;
+    const b = hero.getBoundingClientRect();
+    const v = e.pointerType === 'mouse' ? 1 - (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width;
+    range.value = v * 100; go(v);
+  });
+
+  for (const b of document.querySelectorAll('[data-c]')) b.addEventListener('click', async () => {
+    const pre = document.getElementById(b.dataset.c);
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copiado'; b.className = 'ok'; }
+    catch {
+      getSelection().selectAllChildren(pre);
+      const done = document.execCommand('copy');
+      b.textContent = done ? 'Copiado' : 'Texto seleccionado';
+      if (done) { b.className = 'ok'; getSelection().removeAllRanges(); }
+    }
+    setTimeout(() => { b.textContent = 'Copiar'; b.className = ''; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
